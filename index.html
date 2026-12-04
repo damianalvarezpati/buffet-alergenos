@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F1EA">
+<title>Buffet · Alérgenos</title>
+<style>
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Figtree;src:url(fuentes/figtree-latin-ext-700-normal.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Serif;src:url(fuentes/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Serif;src:url(fuentes/instrument-serif-latin-ext-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
+
+:root{
+  --bg:#F6F1EA;--card:#FFFDFA;--ink:#2A2019;--soft:#5B4D42;--muted:#8E7F72;--line:#E7DDD0;
+  --accent:#B4532E;--accent-bg:#F6E3D9;--sage:#4F7350;--sage-bg:#E2ECDF;--amber:#B57A12;--amber-bg:#F7EBCF;
+  --r:22px;--shadow:0 1px 2px rgba(42,32,25,.06),0 8px 24px rgba(42,32,25,.07);
+  --sans:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --serif:Serif,"Iowan Old Style",Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* HERO */
+.hero{position:relative;min-height:330px;color:#fff;overflow:hidden;border-radius:0 0 34px 34px;background:#3a2a1e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translateY(-8px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,12,.35) 0%,rgba(26,18,12,.15) 35%,rgba(26,18,12,.82) 100%)}
+.hero .in{position:relative;z-index:1;padding:max(18px,env(safe-area-inset-top)) 22px 74px;display:flex;flex-direction:column;min-height:330px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;opacity:.95}
+.langbtn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28);padding:8px 13px;border-radius:99px;font-weight:600;font-size:14px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,12vw,76px);line-height:.95;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{margin:0;font-size:16.5px;line-height:1.4;max-width:30ch;opacity:.92}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
+
+/* FILTER CARD */
+.filter{position:relative;z-index:2;margin:-52px 14px 0;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:16px 14px 14px}
+@media(min-width:700px){.filter{margin:-52px auto 0;max-width:720px}}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#F1EAE0;border-radius:99px;padding:5px}
+.seg .pill{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);inset-inline-start:5px;border-radius:99px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.3,.5,1),background .3s}
+.seg[data-m="con"] .pill{transform:translateX(100%);background:var(--sage)}
+[dir=rtl] .seg[data-m="con"] .pill{transform:translateX(-100%)}
+.seg button{position:relative;z-index:1;padding:13px 0;font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;transition:color .25s;color:var(--soft)}
+.seg button.on{color:#fff}
+.hint{display:flex;justify-content:space-between;align-items:center;margin:12px 4px 10px;font-size:14px;color:var(--soft);min-height:22px}
+.hint b{color:var(--ink)}
+.clear{font-size:13.5px;font-weight:700;color:var(--accent);padding:4px 2px;opacity:0;pointer-events:none;transition:opacity .2s}
+.clear.show{opacity:1;pointer-events:auto}
+.alg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}
+@media(min-width:560px){.alg{grid-template-columns:repeat(7,1fr)}}
+.a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
+.a .ic{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:#F4EEE6;transition:transform .2s,background .2s,box-shadow .2s}
+.a:active .ic{transform:scale(.9)}
+.a span{font-size:11.5px;line-height:1.15;text-align:center;color:var(--soft);font-weight:600;max-width:70px}
+.a .mk{position:absolute;top:-2px;inset-inline-end:-2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.a.on .mk{transform:scale(1)}
+.sin .a.on .ic{background:var(--accent-bg);box-shadow:inset 0 0 0 2.5px var(--accent)}
+.sin .a.on .mk{background:var(--accent)}
+.con .a.on .ic{background:var(--sage-bg);box-shadow:inset 0 0 0 2.5px var(--sage)}
+.con .a.on .mk{background:var(--sage)}
+.a.on span{color:var(--ink)}
+
+/* CATS */
+.cats{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 82%,rgba(246,241,234,0));padding:14px 0 12px;margin-top:6px}
+.cats .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px}
+.cats .row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;transition:background .2s,color .2s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:8px;margin:0 18px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:12px 0;color:var(--ink);outline:none;min-width:0}
+.count{padding:0 22px;font-size:13px;color:var(--muted);font-weight:600}
+
+/* GRID */
+main{padding-bottom:120px}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:22px 4px 12px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative;text-align:start;display:flex;flex-direction:column;gap:8px;animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.ph{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:linear-gradient(145deg,#F3E8DA,#EADBC8);box-shadow:var(--shadow);display:grid;place-items:center;font-size:52px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card:active .ph{transform:scale(.97)}
+.ph,.card{transition:transform .15s}
+.plus{position:absolute;bottom:9px;inset-inline-end:9px;width:38px;height:38px;border-radius:50%;background:rgba(255,253,250,.94);display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .2s,background .2s}
+.plus.in{background:var(--sage);color:#fff}
+.plus:active{transform:scale(.85)}
+.qtyb{position:absolute;top:9px;inset-inline-start:9px;background:var(--sage);color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 9px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.tr{position:absolute;top:9px;inset-inline-end:9px;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:11px;border-radius:99px;padding:3px 8px}
+.nm{font-weight:700;font-size:15px;line-height:1.22;padding:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dots{display:flex;gap:3px;padding:0 3px;font-size:14px;min-height:18px;align-items:center;color:var(--muted)}
+.dots i{font-style:normal;font-size:11.5px;font-weight:600}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty div{font-size:44px;margin-bottom:8px}
+
+footer{padding:26px 22px 150px;color:var(--muted);font-size:13px;line-height:1.55;max-width:720px;margin:0 auto}
+footer h3{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:22px;margin:0 0 6px}
+
+/* TRAY BAR */
+.bar{position:fixed;inset-inline:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:22px;padding:12px 12px 12px 16px;box-shadow:0 12px 30px rgba(42,32,25,.35);transform:translateY(140%);transition:transform .4s cubic-bezier(.3,1.3,.5,1);max-width:720px;margin:0 auto}
+.bar.show{transform:none}
+.bar .ico{font-size:24px}
+.bar .t{flex:1;line-height:1.2}
+.bar .t b{display:block;font-size:15.5px}
+.bar .t small{opacity:.75;font-size:13px}
+.bar .k{background:#fff;color:var(--ink);font-weight:800;border-radius:14px;padding:9px 13px;font-size:15px;white-space:nowrap}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.06)}}
+
+/* SHEET */
+.scrim{position:fixed;inset:0;background:rgba(26,18,12,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;max-height:92vh;background:var(--card);border-radius:30px 30px 0 0;transform:translateY(105%);transition:transform .42s cubic-bezier(.25,1,.4,1);display:flex;flex-direction:column;max-width:640px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.sheet.show{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:#DCD1C3;margin:9px auto 0;flex:0 0 auto}
+.x{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,253,250,.92);display:grid;place-items:center;font-size:20px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.body{overflow-y:auto;padding:0 0 max(22px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.dimg{position:relative;margin:10px 14px 0;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#F3E8DA,#EADBC8);display:grid;place-items:center;font-size:90px}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pad{padding:0 22px}
+.dcat{margin:18px 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dname{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.02;margin:0 0 8px}
+.ddesc{color:var(--soft);font-size:16px;line-height:1.45;margin:0 0 16px}
+.blk{background:#F7F2EB;border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.blk h4{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;font-weight:700;font-size:14px;background:var(--accent-bg);color:var(--accent)}
+.tag.t{background:var(--amber-bg);color:var(--amber)}
+.tag.ok{background:var(--sage-bg);color:var(--sage)}
+.sub{font-size:13px;color:var(--muted);margin:10px 0 6px;font-weight:600}
+.nut{width:100%;border-collapse:collapse;font-size:15px}
+.nut td{padding:7px 0;border-bottom:1px solid var(--line)}
+.nut tr:last-child td{border-bottom:0}
+.nut td:last-child{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.nut .s td{color:var(--muted);font-size:14px;padding-inline-start:12px}
+.kc{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+.kc b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.kc span{color:var(--muted);font-weight:600}
+.warn{font-size:13px;color:var(--muted);line-height:1.45;margin:6px 2px 14px;display:flex;gap:8px}
+.cta{position:sticky;bottom:0;padding:12px 22px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,253,250,0),var(--card) 30%)}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:18px;padding:17px;font-weight:800;font-size:16.5px;transition:transform .15s,background .25s}
+.btn:active{transform:scale(.98)}
+.btn.ok{background:var(--sage)}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:34px;height:34px;border-radius:50%;background:#EFE7DC;font-size:19px;font-weight:700;display:grid;place-items:center}
+.stepper b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* tray */
+.th{display:flex;align-items:end;justify-content:space-between;margin:14px 0 12px;padding-inline-end:52px}
+.th h3{font-family:var(--serif);font-weight:400;font-size:38px;margin:0;line-height:1}
+.th button{color:var(--accent);font-weight:700;font-size:14px}
+.ti{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ti .tp{width:52px;height:52px;border-radius:14px;overflow:hidden;flex:0 0 auto;background:#F1E6D8;display:grid;place-items:center;font-size:26px;position:relative}
+.ti .tp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ti .tn{flex:1;min-width:0}
+.ti .tn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .tn small{color:var(--muted);font-size:13px}
+.tot{background:var(--ink);color:#fff;border-radius:24px;padding:18px;margin:16px 0 12px}
+.tot .big{display:flex;align-items:baseline;gap:8px}
+.tot .big b{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1}
+.tot .big span{opacity:.7;font-weight:600}
+.meter{height:8px;background:rgba(255,255,255,.16);border-radius:9px;margin:12px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#E9B486,#D9774F);border-radius:9px;transition:width .5s}
+.tot small{opacity:.75;font-size:12.5px}
+.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mac div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px}
+.mac b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.mac span{font-size:12px;opacity:.7}
+
+/* langs */
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 22px 26px}
+.langs button{display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;background:#F7F2EB;font-weight:700;font-size:16px;text-align:start}
+.langs button.on{background:var(--ink);color:#fff}
+.langs .f{font-size:24px}
+.ltitle{font-family:var(--serif);font-weight:400;font-size:34px;margin:16px 22px 0}
+
+.loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:99;transition:opacity .4s}
+.loading.hide{opacity:0;pointer-events:none}
+.loading div{font-family:var(--serif);font-size:30px;color:var(--soft);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.err{max-width:520px;margin:40px auto;padding:22px;background:#fff;border-radius:20px;font-size:15px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div>☕</div></div>
+
+<header class="hero">
+  <img src="fotos/portada.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <div class="top">
+      <div class="brand" id="hotel">Catalonia Berlin Mitte</div>
+      <button class="langbtn" id="langbtn"><span id="langflag">🌐</span><span id="langcode">ES</span></button>
+    </div>
+    <div style="margin-top:auto">
+      <p class="eyebrow" id="t_eyebrow"></p>
+      <h1 id="t_title"></h1>
+      <p id="t_sub"></p>
+    </div>
+  </div>
+</header>
+
+<section class="filter sin" id="filter">
+  <div class="seg" id="seg" data-m="sin">
+    <div class="pill"></div>
+    <button data-m="sin" class="on" id="b_sin"></button>
+    <button data-m="con" id="b_con"></button>
+  </div>
+  <div class="hint"><span id="hint"></span><button class="clear" id="clear"></button></div>
+  <div class="alg" id="alg"></div>
+</section>
+
+<div class="cats" id="cats"><div class="row" id="catrow"></div></div>
+<div class="search"><span>🔎</span><input id="q" type="search" autocomplete="off"></div>
+<div class="count" id="count"></div>
+
+<main class="wrap" id="main"></main>
+
+<footer id="foot"></footer>
+
+<button class="bar" id="bar">
+  <span class="ico">🍽️</span>
+  <span class="t"><b id="bar_t"></b><small id="bar_s"></small></span>
+  <span class="k" id="bar_k"></span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button class="x" id="x" aria-label="Close">✕</button>
+  <div class="body" id="sbody"></div>
+</div>
+
+<script src="lib/xlsx.mini.min.js"></script>
+<script src="datos-respaldo.js"></script>
+<script>
+/* ============================================================
+   BUFFET · ALÉRGENOS
+   Los datos se leen de productos.xlsx (misma carpeta).
+   No hace falta tocar este archivo para cambiar productos.
+   ============================================================ */
+const LANGS=[
+ ['es','🇪🇸','Español'],['en','🇬🇧','English'],['de','🇩🇪','Deutsch'],['fr','🇫🇷','Français'],
+ ['it','🇮🇹','Italiano'],['he','🇮🇱','עברית'],['ru','🇷🇺','Русский'],['zh','🇨🇳','中文'],['ro','🇷🇴','Română'],['cs','🇨🇿','Čeština']];
+const ALG=['gluten','crustaceos','huevo','pescado','cacahuete','soja','lacteos','frutos_cascara','apio','mostaza','sesamo','sulfitos','altramuces','moluscos'];
+const AICO={gluten:'🌾',crustaceos:'🦐',huevo:'🥚',pescado:'🐟',cacahuete:'🥜',soja:'🫘',lacteos:'🥛',frutos_cascara:'🌰',apio:'🥬',mostaza:'🫙',sesamo:'🥯',sulfitos:'🍷',altramuces:'🌼',moluscos:'🦪'};
+const AN={
+ es:['Gluten','Crustáceos','Huevo','Pescado','Cacahuete','Soja','Lácteos','Frutos de cáscara','Apio','Mostaza','Sésamo','Sulfitos','Altramuces','Moluscos'],
+ en:['Gluten','Crustaceans','Egg','Fish','Peanut','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'],
+ de:['Gluten','Krebstiere','Ei','Fisch','Erdnuss','Soja','Milch','Schalenfrüchte','Sellerie','Senf','Sesam','Sulfite','Lupinen','Weichtiere'],
+ fr:['Gluten','Crustacés','Œuf','Poisson','Arachide','Soja','Lait','Fruits à coque','Céleri','Moutarde','Sésame','Sulfites','Lupin','Mollusques'],
+ it:['Glutine','Crostacei','Uova','Pesce','Arachidi','Soia','Latte','Frutta a guscio','Sedano','Senape','Sesamo','Solfiti','Lupini','Molluschi'],
+ he:['גלוטן','סרטנים','ביצה','דג','בוטנים','סויה','חלב','אגוזים','סלרי','חרדל','שומשום','סולפיטים','תורמוס','רכיכות'],
+ ru:['Глютен','Ракообразные','Яйца','Рыба','Арахис','Соя','Молоко','Орехи','Сельдерей','Горчица','Кунжут','Сульфиты','Люпин','Моллюски'],
+ ro:['Gluten','Crustacee','Ou','Pește','Arahide','Soia','Lapte','Fructe cu coajă','Țelină','Muștar','Susan','Sulfiți','Lupin','Moluște'],
+ cs:['Lepek','Korýši','Vejce','Ryby','Arašídy','Sója','Mléko','Skořápkové plody','Celer','Hořčice','Sezam','Siřičitany','Vlčí bob','Měkkýši'],
+ zh:['麸质','甲壳类','蛋','鱼','花生','大豆','乳制品','坚果','芹菜','芥末','芝麻','亚硫酸盐','羽扇豆','软体动物']};
+const T={
+es:{eyebrow:'Desayuno buffet',title:'Desayuna tranquilo.',sub:'Marca tus alérgenos y mira al momento qué puedes tomar.',sin:'Sin',con:'Con',hintSin:'Sin <b>{a}</b>',hintCon:'Con <b>{a}</b>',hint0Sin:'Toca lo que <b>no</b> puedes tomar',hint0Con:'Toca lo que quieres <b>buscar</b>',clear:'Borrar',all:'Todo',search:'Buscar en el buffet…',count:'{n} productos',none:'Nada por aquí. Prueba con otro filtro.',traces:'Trazas',contains:'Contiene',may:'Puede contener trazas',free:'Sin alérgenos declarados',allergens:'Alérgenos',nutrition:'Valor nutricional',per:'Por ración · {r}',energy:'Energía',protein:'Proteínas',carbs:'Hidratos de carbono',sugars:'de los cuales azúcares',fat:'Grasas',sat:'de las cuales saturadas',salt:'Sal',add:'Añadir a mi desayuno',added:'En tu desayuno',my:'Mi desayuno',items:'{n} productos',item1:'1 producto',empty:'Tu bandeja está vacía. Toca ＋ en cualquier producto.',ref:'{p} % de una dieta de referencia de 2.000 kcal',inTray:'Alérgenos de tu desayuno',reset:'Vaciar',pending:'Información pendiente de verificación por cocina.',dshort:'Si tienes una alergia o intolerancia grave, consulta siempre a nuestro personal antes de servirte.',dtitle:'Información importante',dlong:'La información sobre alérgenos (Reglamento UE 1169/2011) y los valores nutricionales son orientativos y se basan en las fichas de nuestros proveedores y en nuestras recetas. En un buffet los clientes comparten utensilios, por lo que no podemos descartar la contaminación cruzada. Los valores nutricionales son aproximados y se refieren a la ración indicada. Ante cualquier duda, pregunta a nuestro personal: estaremos encantados de ayudarte.',updated:'Actualizado: {d}',lang:'Idioma',close:'Cerrar',kcal:'kcal',err:'No se han podido cargar los productos. Abre la web desde su dirección (https://…), no como archivo.'},
+en:{eyebrow:'Breakfast buffet',title:'Breakfast, worry-free.',sub:'Tap your allergens and instantly see what you can enjoy.',sin:'Without',con:'With',hintSin:'Without <b>{a}</b>',hintCon:'With <b>{a}</b>',hint0Sin:'Tap what you <b>can’t</b> eat',hint0Con:'Tap what you want to <b>find</b>',clear:'Clear',all:'All',search:'Search the buffet…',count:'{n} items',none:'Nothing here. Try another filter.',traces:'Traces',contains:'Contains',may:'May contain traces',free:'No declared allergens',allergens:'Allergens',nutrition:'Nutrition',per:'Per serving · {r}',energy:'Energy',protein:'Protein',carbs:'Carbohydrates',sugars:'of which sugars',fat:'Fat',sat:'of which saturates',salt:'Salt',add:'Add to my breakfast',added:'In your breakfast',my:'My breakfast',items:'{n} items',item1:'1 item',empty:'Your tray is empty. Tap ＋ on any item.',ref:'{p}% of a 2,000 kcal reference diet',inTray:'Allergens in your breakfast',reset:'Clear',pending:'Information pending verification by our kitchen.',dshort:'If you have a severe allergy or intolerance, always ask our staff before serving yourself.',dtitle:'Important information',dlong:'Allergen information (EU Regulation 1169/2011) and nutritional values are for guidance only and are based on our suppliers’ specifications and our recipes. At a buffet, guests share serving utensils, so we cannot rule out cross-contamination. Nutritional values are approximate and refer to the serving shown. If in doubt, please ask our staff — we’ll be happy to help.',updated:'Updated: {d}',lang:'Language',close:'Close',kcal:'kcal',err:'Products could not be loaded. Open the site from its web address (https://…), not as a file.'},
+de:{eyebrow:'Frühstücksbuffet',title:'Entspannt frühstücken.',sub:'Allergene antippen und sofort sehen, was Sie genießen können.',sin:'Ohne',con:'Mit',hintSin:'Ohne <b>{a}</b>',hintCon:'Mit <b>{a}</b>',hint0Sin:'Tippen Sie an, was Sie <b>nicht</b> vertragen',hint0Con:'Tippen Sie an, was Sie <b>suchen</b>',clear:'Löschen',all:'Alle',search:'Im Buffet suchen…',count:'{n} Produkte',none:'Keine Treffer. Versuchen Sie einen anderen Filter.',traces:'Spuren',contains:'Enthält',may:'Kann Spuren enthalten von',free:'Keine deklarierten Allergene',allergens:'Allergene',nutrition:'Nährwerte',per:'Pro Portion · {r}',energy:'Energie',protein:'Eiweiß',carbs:'Kohlenhydrate',sugars:'davon Zucker',fat:'Fett',sat:'davon gesättigte Fettsäuren',salt:'Salz',add:'Zu meinem Frühstück',added:'In Ihrem Frühstück',my:'Mein Frühstück',items:'{n} Produkte',item1:'1 Produkt',empty:'Ihr Tablett ist leer. Tippen Sie bei einem Produkt auf ＋.',ref:'{p} % einer Referenzmenge von 2.000 kcal',inTray:'Allergene in Ihrem Frühstück',reset:'Leeren',pending:'Angaben werden noch von der Küche geprüft.',dshort:'Bei schweren Allergien oder Unverträglichkeiten fragen Sie bitte immer unser Personal, bevor Sie sich bedienen.',dtitle:'Wichtige Hinweise',dlong:'Die Allergenangaben (EU-Verordnung 1169/2011) und Nährwerte dienen der Orientierung und beruhen auf den Spezifikationen unserer Lieferanten und unseren Rezepturen. Am Buffet werden Vorlegebestecke gemeinsam genutzt, daher können Kreuzkontaminationen nicht ausgeschlossen werden. Die Nährwerte sind Näherungswerte und beziehen sich auf die angegebene Portion. Bei Fragen hilft Ihnen unser Personal gern weiter.',updated:'Stand: {d}',lang:'Sprache',close:'Schließen',kcal:'kcal',err:'Die Produkte konnten nicht geladen werden. Bitte die Seite über ihre Webadresse (https://…) öffnen, nicht als Datei.'},
+fr:{eyebrow:'Petit-déjeuner buffet',title:'Petit-déjeuner serein.',sub:'Touchez vos allergènes et voyez aussitôt ce que vous pouvez déguster.',sin:'Sans',con:'Avec',hintSin:'Sans <b>{a}</b>',hintCon:'Avec <b>{a}</b>',hint0Sin:'Touchez ce que vous ne pouvez <b>pas</b> manger',hint0Con:'Touchez ce que vous <b>cherchez</b>',clear:'Effacer',all:'Tout',search:'Rechercher dans le buffet…',count:'{n} produits',none:'Aucun résultat. Essayez un autre filtre.',traces:'Traces',contains:'Contient',may:'Peut contenir des traces de',free:'Aucun allergène déclaré',allergens:'Allergènes',nutrition:'Valeurs nutritionnelles',per:'Par portion · {r}',energy:'Énergie',protein:'Protéines',carbs:'Glucides',sugars:'dont sucres',fat:'Matières grasses',sat:'dont acides gras saturés',salt:'Sel',add:'Ajouter à mon petit-déjeuner',added:'Dans votre petit-déjeuner',my:'Mon petit-déjeuner',items:'{n} produits',item1:'1 produit',empty:'Votre plateau est vide. Touchez ＋ sur un produit.',ref:'{p} % d’un apport de référence de 2 000 kcal',inTray:'Allergènes de votre petit-déjeuner',reset:'Vider',pending:'Informations en cours de vérification par la cuisine.',dshort:'En cas d’allergie ou d’intolérance sévère, demandez toujours à notre personnel avant de vous servir.',dtitle:'Informations importantes',dlong:'Les informations sur les allergènes (règlement UE 1169/2011) et les valeurs nutritionnelles sont données à titre indicatif, d’après les fiches de nos fournisseurs et nos recettes. Au buffet, les ustensiles de service sont partagés : nous ne pouvons exclure une contamination croisée. Les valeurs nutritionnelles sont approximatives et se rapportent à la portion indiquée. En cas de doute, notre personnel se fera un plaisir de vous aider.',updated:'Mise à jour : {d}',lang:'Langue',close:'Fermer',kcal:'kcal',err:'Impossible de charger les produits. Ouvrez le site depuis son adresse web (https://…), pas comme fichier.'},
+it:{eyebrow:'Colazione a buffet',title:'Colazione in serenità.',sub:'Tocca i tuoi allergeni e scopri subito cosa puoi gustare.',sin:'Senza',con:'Con',hintSin:'Senza <b>{a}</b>',hintCon:'Con <b>{a}</b>',hint0Sin:'Tocca ciò che <b>non</b> puoi mangiare',hint0Con:'Tocca ciò che vuoi <b>cercare</b>',clear:'Cancella',all:'Tutto',search:'Cerca nel buffet…',count:'{n} prodotti',none:'Nessun risultato. Prova un altro filtro.',traces:'Tracce',contains:'Contiene',may:'Può contenere tracce di',free:'Nessun allergene dichiarato',allergens:'Allergeni',nutrition:'Valori nutrizionali',per:'Per porzione · {r}',energy:'Energia',protein:'Proteine',carbs:'Carboidrati',sugars:'di cui zuccheri',fat:'Grassi',sat:'di cui saturi',salt:'Sale',add:'Aggiungi alla mia colazione',added:'Nella tua colazione',my:'La mia colazione',items:'{n} prodotti',item1:'1 prodotto',empty:'Il tuo vassoio è vuoto. Tocca ＋ su un prodotto.',ref:'{p}% di un’assunzione di riferimento di 2.000 kcal',inTray:'Allergeni della tua colazione',reset:'Svuota',pending:'Informazioni in attesa di verifica da parte della cucina.',dshort:'In caso di allergia o intolleranza grave, chiedi sempre al nostro personale prima di servirti.',dtitle:'Informazioni importanti',dlong:'Le informazioni sugli allergeni (Regolamento UE 1169/2011) e i valori nutrizionali sono indicativi e si basano sulle schede dei nostri fornitori e sulle nostre ricette. Al buffet gli utensili sono condivisi, quindi non possiamo escludere contaminazioni crociate. I valori nutrizionali sono approssimativi e si riferiscono alla porzione indicata. Per qualsiasi dubbio, il nostro personale è a tua disposizione.',updated:'Aggiornato: {d}',lang:'Lingua',close:'Chiudi',kcal:'kcal',err:'Impossibile caricare i prodotti. Apri il sito dal suo indirizzo web (https://…), non come file.'},
+he:{eyebrow:'ארוחת בוקר במזנון',title:'ארוחת בוקר בראש שקט.',sub:'סמנו את האלרגנים שלכם וראו מיד מה אפשר לאכול.',sin:'בלי',con:'עם',hintSin:'בלי <b>{a}</b>',hintCon:'עם <b>{a}</b>',hint0Sin:'סמנו מה אתם <b>לא</b> יכולים לאכול',hint0Con:'סמנו מה אתם <b>מחפשים</b>',clear:'ניקוי',all:'הכול',search:'חיפוש במזנון…',count:'{n} מוצרים',none:'לא נמצא דבר. נסו מסנן אחר.',traces:'עקבות',contains:'מכיל',may:'עשוי להכיל עקבות של',free:'ללא אלרגנים מוצהרים',allergens:'אלרגנים',nutrition:'ערכים תזונתיים',per:'למנה · {r}',energy:'אנרגיה',protein:'חלבונים',carbs:'פחמימות',sugars:'מתוכן סוכרים',fat:'שומנים',sat:'מתוכם רוויים',salt:'מלח',add:'הוספה לארוחת הבוקר שלי',added:'בארוחת הבוקר שלך',my:'ארוחת הבוקר שלי',items:'{n} מוצרים',item1:'מוצר אחד',empty:'המגש ריק. הקישו ＋ על מוצר כלשהו.',ref:'{p}% מצריכת ייחוס של 2,000 קק״ל',inTray:'אלרגנים בארוחת הבוקר שלך',reset:'ריקון',pending:'המידע ממתין לאימות המטבח.',dshort:'אם יש לכם אלרגיה או רגישות חמורה, פנו תמיד לצוות שלנו לפני שאתם מגישים לעצמכם.',dtitle:'מידע חשוב',dlong:'המידע על אלרגנים (תקנה האירופית 1169/2011) והערכים התזונתיים הם להתרשמות בלבד ומבוססים על מפרטי הספקים ועל המתכונים שלנו. במזנון האורחים חולקים כלי הגשה, ולכן איננו יכולים לשלול זיהום צולב. הערכים התזונתיים משוערים ומתייחסים למנה המצוינת. בכל שאלה, הצוות שלנו ישמח לעזור.',updated:'עודכן: {d}',lang:'שפה',close:'סגירה',kcal:'קק״ל',err:'לא ניתן לטעון את המוצרים. פתחו את האתר מכתובת האינטרנט שלו (https://…), לא כקובץ.'},
+ru:{eyebrow:'Завтрак «шведский стол»',title:'Завтрак без забот.',sub:'Отметьте аллергены и сразу увидите, что вам подходит.',sin:'Без',con:'С',hintSin:'Без: <b>{a}</b>',hintCon:'С: <b>{a}</b>',hint0Sin:'Отметьте то, что вам <b>нельзя</b>',hint0Con:'Отметьте то, что хотите <b>найти</b>',clear:'Сбросить',all:'Всё',search:'Поиск по буфету…',count:'Продуктов: {n}',none:'Ничего не найдено. Попробуйте другой фильтр.',traces:'Следы',contains:'Содержит',may:'Может содержать следы',free:'Аллергены не заявлены',allergens:'Аллергены',nutrition:'Пищевая ценность',per:'На порцию · {r}',energy:'Энергия',protein:'Белки',carbs:'Углеводы',sugars:'в т. ч. сахара',fat:'Жиры',sat:'в т. ч. насыщенные',salt:'Соль',add:'Добавить в мой завтрак',added:'В вашем завтраке',my:'Мой завтрак',items:'Продуктов: {n}',item1:'1 продукт',empty:'Поднос пуст. Нажмите ＋ на любом продукте.',ref:'{p}% от суточной нормы 2000 ккал',inTray:'Аллергены вашего завтрака',reset:'Очистить',pending:'Информация ожидает проверки кухней.',dshort:'При тяжёлой аллергии или непереносимости всегда обращайтесь к нашему персоналу, прежде чем взять блюдо.',dtitle:'Важная информация',dlong:'Информация об аллергенах (Регламент ЕС 1169/2011) и пищевая ценность носят ознакомительный характер и основаны на спецификациях поставщиков и наших рецептах. На шведском столе гости пользуются общими приборами, поэтому мы не можем исключить перекрёстное загрязнение. Пищевая ценность приблизительна и указана для порции. Если у вас есть вопросы, наш персонал с радостью поможет.',updated:'Обновлено: {d}',lang:'Язык',close:'Закрыть',kcal:'ккал',err:'Не удалось загрузить продукты. Откройте сайт по веб-адресу (https://…), а не как файл.'},
+ro:{eyebrow:'Mic dejun bufet',title:'Mic dejun fără griji.',sub:'Atinge alergenii tăi și vezi imediat ce poți savura.',sin:'Fără',con:'Cu',hintSin:'Fără <b>{a}</b>',hintCon:'Cu <b>{a}</b>',hint0Sin:'Atinge ce <b>nu</b> poți mânca',hint0Con:'Atinge ce vrei să <b>găsești</b>',clear:'Șterge',all:'Tot',search:'Caută în bufet…',count:'{n} produse',none:'Niciun rezultat. Încearcă alt filtru.',traces:'Urme',contains:'Conține',may:'Poate conține urme de',free:'Fără alergeni declarați',allergens:'Alergeni',nutrition:'Valori nutriționale',per:'Per porție · {r}',energy:'Energie',protein:'Proteine',carbs:'Carbohidrați',sugars:'din care zaharuri',fat:'Grăsimi',sat:'din care saturate',salt:'Sare',add:'Adaugă la micul meu dejun',added:'În micul tău dejun',my:'Micul meu dejun',items:'{n} produse',item1:'1 produs',empty:'Tava ta e goală. Atinge ＋ pe orice produs.',ref:'{p}% dintr-o dietă de referință de 2.000 kcal',inTray:'Alergenii din micul tău dejun',reset:'Golește',pending:'Informații în curs de verificare de către bucătărie.',dshort:'Dacă ai o alergie sau o intoleranță severă, întreabă întotdeauna personalul nostru înainte de a te servi.',dtitle:'Informații importante',dlong:'Informațiile despre alergeni (Regulamentul UE 1169/2011) și valorile nutriționale au caracter orientativ și se bazează pe fișele furnizorilor noștri și pe rețetele noastre. La bufet, ustensilele de servire sunt comune, așa că nu putem exclude contaminarea încrucișată. Valorile nutriționale sunt aproximative și se referă la porția indicată. Pentru orice întrebare, personalul nostru te ajută cu plăcere.',updated:'Actualizat: {d}',lang:'Limbă',close:'Închide',kcal:'kcal',err:'Produsele nu au putut fi încărcate. Deschide site-ul de la adresa sa web (https://…), nu ca fișier.'},
+cs:{eyebrow:'Snídaňový bufet',title:'Snídaně bez starostí.',sub:'Označte své alergeny a hned uvidíte, co si můžete dát.',sin:'Bez',con:'S',hintSin:'Bez: <b>{a}</b>',hintCon:'S: <b>{a}</b>',hint0Sin:'Označte, co <b>nesmíte</b> jíst',hint0Con:'Označte, co chcete <b>najít</b>',clear:'Smazat',all:'Vše',search:'Hledat v bufetu…',count:'Produktů: {n}',none:'Nic nenalezeno. Zkuste jiný filtr.',traces:'Stopy',contains:'Obsahuje',may:'Může obsahovat stopy',free:'Bez deklarovaných alergenů',allergens:'Alergeny',nutrition:'Výživové hodnoty',per:'Na porci · {r}',energy:'Energie',protein:'Bílkoviny',carbs:'Sacharidy',sugars:'z toho cukry',fat:'Tuky',sat:'z toho nasycené',salt:'Sůl',add:'Přidat do mé snídaně',added:'Ve vaší snídani',my:'Moje snídaně',items:'Produktů: {n}',item1:'1 produkt',empty:'Váš tác je prázdný. Klepněte na ＋ u libovolného produktu.',ref:'{p} % referenčního příjmu 2 000 kcal',inTray:'Alergeny ve vaší snídani',reset:'Vyprázdnit',pending:'Údaje čekají na ověření kuchyní.',dshort:'Máte-li závažnou alergii nebo intoleranci, zeptejte se vždy před výběrem našeho personálu.',dtitle:'Důležité informace',dlong:'Informace o alergenech (nařízení EU 1169/2011) a výživové hodnoty jsou orientační a vycházejí ze specifikací našich dodavatelů a našich receptur. U bufetu hosté sdílejí servírovací náčiní, proto nelze vyloučit křížovou kontaminaci. Výživové hodnoty jsou přibližné a vztahují se k uvedené porci. S jakýmkoli dotazem vám rád pomůže náš personál.',updated:'Aktualizováno: {d}',lang:'Jazyk',close:'Zavřít',kcal:'kcal',err:'Produkty se nepodařilo načíst. Otevřete stránku z její webové adresy (https://…), ne jako soubor.'},
+zh:{eyebrow:'自助早餐',title:'安心享用早餐',sub:'点选您的过敏原，立即查看可以享用的食物。',sin:'不含',con:'含有',hintSin:'不含 <b>{a}</b>',hintCon:'含有 <b>{a}</b>',hint0Sin:'点选您<b>不能</b>食用的过敏原',hint0Con:'点选您想<b>查找</b>的过敏原',clear:'清除',all:'全部',search:'搜索自助餐…',count:'{n} 种食品',none:'没有结果，请尝试其他筛选。',traces:'微量',contains:'含有',may:'可能含有微量',free:'无申报过敏原',allergens:'过敏原',nutrition:'营养成分',per:'每份 · {r}',energy:'能量',protein:'蛋白质',carbs:'碳水化合物',sugars:'其中糖',fat:'脂肪',sat:'其中饱和脂肪',salt:'盐',add:'加入我的早餐',added:'已在您的早餐中',my:'我的早餐',items:'{n} 种食品',item1:'1 种食品',empty:'您的托盘是空的。点击任意食品上的 ＋。',ref:'占 2000 千卡参考摄入量的 {p}%',inTray:'您早餐中的过敏原',reset:'清空',pending:'信息待厨房核实。',dshort:'如您有严重过敏或不耐受，取餐前请务必咨询我们的工作人员。',dtitle:'重要信息',dlong:'过敏原信息（欧盟第1169/2011号法规）和营养成分仅供参考，依据供应商的产品说明及我们的食谱。自助餐的取餐用具为共用，因此无法排除交叉污染。营养成分为近似值，按所示份量计算。如有疑问，请随时咨询我们的工作人员。',updated:'更新：{d}',lang:'语言',close:'关闭',kcal:'千卡',err:'无法加载食品数据。请通过网址（https://…）打开本网站，而不是作为文件打开。'}};
+
+// Iconos por categoría (si añades una categoría nueva, sin icono sale 🍽️)
+const CATICO={showcooking:'🍳',tes:'🫖',azucar:'🍬',cafe:'☕',panaderia:'🥖',bolleria:'🥐',galletas:'🍪',bizcochos:'🍰',untables:'🍯',embutidos:'🥓',quesos:'🧀',ensalada:'🥗',salsas:'🥫',yogures:'🥛',cereales:'🥣',frutos_secos:'🥜',semillas:'🌻',fruta:'🍎',fruta_cortada:'🍉',calientes:'🥘'};
+const ico=k=>CATICO[k]||'🍽️';
+// Traducción de palabras de la columna "racion"
+const RW={
+ en:{ud:'pc',uds:'pcs',taza:'cup',vaso:'glass',rebanada:'slice',porción:'serving',sobre:'sachet',dosis:'dose',rodaja:'slice',huevos:'eggs'},
+ de:{ud:'Stk.',uds:'Stk.',taza:'Tasse',vaso:'Glas',rebanada:'Scheibe',porción:'Portion',sobre:'Beutel',dosis:'Portion',rodaja:'Scheibe',huevos:'Eier'},
+ fr:{ud:'pièce',uds:'pièces',taza:'tasse',vaso:'verre',rebanada:'tranche',porción:'portion',sobre:'sachet',dosis:'dose',rodaja:'rondelle',huevos:'œufs'},
+ it:{ud:'pz',uds:'pz',taza:'tazza',vaso:'bicchiere',rebanada:'fetta',porción:'porzione',sobre:'bustina',dosis:'dose',rodaja:'fetta',huevos:'uova'},
+ he:{ud:'יח׳',uds:'יח׳',taza:'כוס',vaso:'כוס',rebanada:'פרוסה',porción:'מנה',sobre:'שקית',dosis:'מנה',rodaja:'פרוסה',huevos:'ביצים'},
+ ru:{ud:'шт.',uds:'шт.',taza:'чашка',vaso:'стакан',rebanada:'ломтик',porción:'порция',sobre:'пакетик',dosis:'доза',rodaja:'долька',huevos:'яйца'},
+ ro:{ud:'buc.',uds:'buc.',taza:'ceașcă',vaso:'pahar',rebanada:'felie',porción:'porție',sobre:'plic',dosis:'doză',rodaja:'felie',huevos:'ouă'},
+ cs:{ud:'ks',uds:'ks',taza:'šálek',vaso:'sklenice',rebanada:'plátek',porción:'porce',sobre:'sáček',dosis:'dávka',rodaja:'plátek',huevos:'vejce'},
+ zh:{ud:'个',uds:'个',taza:'杯',vaso:'杯',rebanada:'片',porción:'份',sobre:'包',dosis:'份',rodaja:'片',huevos:'个鸡蛋'}};
+const rac=r=>{const m=RW[st.lang];if(!m||!r)return r||'';return String(r).replace(/[A-Za-zÁÉÍÓÚáéíóúñ]+/g,w=>m[w.toLowerCase()]||w)};
+const NUTS=['kcal','proteinas','hidratos','azucares','grasas','saturadas','sal'];
+const $=s=>document.querySelector(s);
+const st={lang:'es',mode:'sin',sel:new Set(),cat:'all',q:'',tray:{}};
+let P=[],C=[],TX={},openId=null,sheetKind=null;
+
+const store={get(k,d){try{const v=localStorage.getItem('bfa_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bfa_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=(k,v={})=>{let s=(T[st.lang]||T.en)[k]??T.en[k]??k;for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const an=k=>AN[st.lang][ALG.indexOf(k)];
+const nm=p=>p['nombre_'+st.lang]||p.nombre_en||p.nombre_es;
+const ds=p=>p['descripcion_'+st.lang]||p.descripcion_en||p.descripcion_es||'';
+const cn=c=>c?(c[st.lang]||c.en||c.es):'';
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
+const fmt=(v,d=1)=>{const n=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return n.toLocaleString(st.lang==='zh'?'zh-CN':st.lang,{maximumFractionDigits:d})};
+const has=(p,a)=>p.al[a]==='X';
+const tr=(p,a)=>p.al[a]==='T';
+const photo=p=>'fotos/'+(p.foto||p.id+'.jpg');
+const imgTag=p=>`<img src="${esc(photo(p))}" alt="" loading="lazy" onerror="this.remove()">`;
+
+/* ---------- datos ---------- */
+async function load(){
+  let wb;
+  try{
+    const r=await fetch('productos.xlsx',{cache:'no-cache'});
+    if(!r.ok)throw 0;
+    wb=XLSX.read(await r.arrayBuffer(),{type:'array'});
+  }catch(e){
+    if(window.DATOS_RESPALDO){wb=XLSX.read(window.DATOS_RESPALDO,{type:'base64'})}
+    else{document.body.innerHTML='<div class="err">⚠️ '+esc(t('err'))+'</div>';return}
+  }
+  const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
+  C=rows('Categorias').filter(c=>c.clave).map(c=>({...c,clave:String(c.clave).trim()}));
+  rows('Textos').forEach(r=>{if(r.clave)TX[String(r.clave).trim()]=r});
+  P=rows('Productos').filter(p=>p.id!==''&&String(p.activo).trim().toUpperCase()!=='NO').map(p=>{
+    const o={...p,id:String(p.id).trim().padStart(3,'0'),categoria:String(p.categoria).trim(),foto:String(p.foto||'').trim(),al:{}};
+    ALG.forEach(a=>{const v=String(p[a]||'').trim().toUpperCase();o.al[a]=v.startsWith('X')?'X':v.startsWith('T')?'T':''});
+    NUTS.forEach(n=>o[n]=num(p[n]));
+    o.ok=String(p.verificado).trim().toUpperCase()==='SI';
+    return o});
+  const order=Object.fromEntries(C.map((c,i)=>[c.clave,i]));
+  P.sort((a,b)=>(order[a.categoria]??99)-(order[b.categoria]??99)||a.id.localeCompare(b.id));
+  // limpiar bandeja de productos que ya no existen
+  for(const id in st.tray)if(!P.find(p=>p.id===id))delete st.tray[id];
+  render();setTimeout(()=>$('#loading').classList.add('hide'),150);
+}
+
+/* ---------- filtro ---------- */
+function visible(){
+  const sel=[...st.sel],q=st.q.trim().toLowerCase();
+  return P.filter(p=>{
+    if(st.cat!=='all'&&p.categoria!==st.cat)return false;
+    if(q&&![nm(p),p.nombre_es,p.nombre_en,p.nombre_de].join(' ').toLowerCase().includes(q))return false;
+    if(!sel.length)return true;
+    return st.mode==='sin'?sel.every(a=>!has(p,a)):sel.some(a=>has(p,a)||tr(p,a));
+  });
+}
+const tracesHit=p=>st.mode==='sin'&&[...st.sel].some(a=>tr(p,a));
+
+/* ---------- render ---------- */
+function render(){
+  const L=st.lang;
+  document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+  const tx=k=>TX[k]&&(TX[k][L]||TX[k].en||TX[k].es);
+  $('#hotel').textContent=tx('nombre_hotel')||'Hotel';
+  document.title=($('#hotel').textContent)+' · '+t('eyebrow');
+  const lg=LANGS.find(x=>x[0]===L);$('#langflag').textContent=lg[1];$('#langcode').textContent=L.toUpperCase();
+  $('#t_eyebrow').textContent=t('eyebrow');$('#t_title').textContent=tx('titulo')||t('title');$('#t_sub').textContent=tx('subtitulo')||t('sub');
+  $('#b_sin').textContent=t('sin');$('#b_con').textContent=t('con');
+  $('#q').placeholder=t('search');$('#clear').textContent=t('clear');
+  renderFilter();renderCats();renderGrid();renderBar();renderFoot();
+}
+function renderFilter(){
+  const f=$('#filter');f.classList.toggle('sin',st.mode==='sin');f.classList.toggle('con',st.mode==='con');
+  $('#seg').dataset.m=st.mode;
+  $('#b_sin').classList.toggle('on',st.mode==='sin');$('#b_con').classList.toggle('on',st.mode==='con');
+  $('#alg').innerHTML=ALG.map(a=>`<button class="a${st.sel.has(a)?' on':''}" data-a="${a}" aria-pressed="${st.sel.has(a)}"><span class="ic">${AICO[a]}<em class="mk">${st.mode==='sin'?'✕':'✓'}</em></span><span>${esc(an(a))}</span></button>`).join('');
+  const sel=[...st.sel];
+  $('#hint').innerHTML=sel.length?t(st.mode==='sin'?'hintSin':'hintCon',{a:esc(sel.map(an).join(', '))}):t(st.mode==='sin'?'hint0Sin':'hint0Con');
+  $('#clear').classList.toggle('show',sel.length>0);
+}
+function renderCats(){
+  const used=new Set(P.map(p=>p.categoria));
+  $('#catrow').innerHTML=`<button class="chip${st.cat==='all'?' on':''}" data-c="all">✨ ${esc(t('all'))}</button>`+
+    C.filter(c=>used.has(c.clave)).map(c=>`<button class="chip${st.cat===c.clave?' on':''}" data-c="${esc(c.clave)}">${ico(c.clave)} ${esc(cn(c))}</button>`).join('');
+}
+function card(p){
+  const q=st.tray[p.id]||0,als=ALG.filter(a=>has(p,a));
+  return `<div class="card" data-id="${p.id}" role="button" tabindex="0">
+    <div class="ph">${ico(p.categoria)}${imgTag(p)}
+      ${q?`<span class="qtyb">×${q}</span>`:''}${tracesHit(p)?`<span class="tr">⚠︎ ${esc(t('traces'))}</span>`:''}
+      <button class="plus${q?' in':''}" data-add="${p.id}" aria-label="${esc(t('add'))}">${q?'✓':'＋'}</button></div>
+    <div class="nm">${esc(nm(p))}</div>
+    <div class="dots">${als.slice(0,5).map(a=>`<span title="${esc(an(a))}">${AICO[a]}</span>`).join('')}${als.length>5?`<i>+${als.length-5}</i>`:''}</div>
+  </div>`;
+}
+function renderGrid(){
+  const V=visible();
+  $('#count').textContent=V.length===1?t('item1'):t('count',{n:V.length});
+  if(!V.length){$('#main').innerHTML=`<div class="empty"><div>🥐</div>${esc(t('none'))}</div>`;return}
+  const byCat={};V.forEach(p=>(byCat[p.categoria]=byCat[p.categoria]||[]).push(p));
+  const keys=[...C.map(c=>c.clave),...Object.keys(byCat).filter(k=>!C.find(c=>c.clave===k))].filter(k=>byCat[k]);
+  $('#main').innerHTML=keys.map(k=>{const c=C.find(x=>x.clave===k);
+    return `<section class="sec">${st.cat==='all'?`<h2>${ico(k)} ${esc(cn(c)||k)}</h2>`:'<div style="height:6px"></div>'}<div class="grid">${byCat[k].map(card).join('')}</div></section>`}).join('');
+}
+function totals(){
+  const s={n:0};NUTS.forEach(n=>s[n]=0);const al={};
+  for(const id in st.tray){const p=P.find(x=>x.id===id),q=st.tray[id];if(!p)continue;s.n+=q;NUTS.forEach(n=>s[n]+=p[n]*q);
+    ALG.forEach(a=>{if(has(p,a))al[a]='X';else if(tr(p,a)&&!al[a])al[a]='T'})}
+  return {s,al};
+}
+function renderBar(){
+  const {s}=totals(),b=$('#bar');
+  b.classList.toggle('show',s.n>0);
+  $('#bar_t').textContent=t('my');$('#bar_s').textContent=s.n===1?t('item1'):t('items',{n:s.n});
+  $('#bar_k').textContent=fmt(s.kcal,0)+' '+t('kcal');
+}
+function renderFoot(){
+  const d=TX.fecha_actualizacion&&(TX.fecha_actualizacion[st.lang]||TX.fecha_actualizacion.es);
+  $('#foot').innerHTML=`<h3>${esc(t('dtitle'))}</h3><p>${esc(t('dshort'))}</p><p>${esc(t('dlong'))}</p>${d?`<p>${esc(t('updated',{d}))}</p>`:''}`;
+}
+
+/* ---------- hojas ---------- */
+function openSheet(kind,html){sheetKind=kind;$('#sbody').innerHTML=html;$('#sbody').scrollTop=0;$('#sheet').classList.add('show');$('#scrim').classList.add('show');document.body.classList.add('lock')}
+function closeSheet(){$('#sheet').classList.remove('show');$('#scrim').classList.remove('show');document.body.classList.remove('lock');sheetKind=null;openId=null}
+function detail(id){
+  const p=P.find(x=>x.id===id);if(!p)return;openId=id;
+  const c=C.find(x=>x.clave===p.categoria),X=ALG.filter(a=>has(p,a)),Tr=ALG.filter(a=>tr(p,a)),q=st.tray[id]||0;
+  const row=(k,v,u='g',s)=>`<tr${s?' class="s"':''}><td>${esc(t(k))}</td><td>${fmt(v)} ${u}</td></tr>`;
+  openSheet('detail',`
+    <div class="dimg">${ico(p.categoria)}${imgTag(p)}</div>
+    <div class="pad">
+      <div class="dcat">${ico(p.categoria)} ${esc(cn(c))}</div>
+      <h2 class="dname">${esc(nm(p))}</h2>
+      ${ds(p)?`<p class="ddesc">${esc(ds(p))}</p>`:''}
+      <div class="blk"><h4>${esc(t('allergens'))}</h4>
+        ${X.length?`<div class="tags">${X.map(a=>`<span class="tag">${AICO[a]} ${esc(an(a))}</span>`).join('')}</div>`:''}
+        ${Tr.length?`<div class="sub">${esc(t('may'))}</div><div class="tags">${Tr.map(a=>`<span class="tag t">${AICO[a]} ${esc(an(a))}</span>`).join('')}</div>`:''}
+        ${!X.length&&!Tr.length?`<div class="tags"><span class="tag ok">✓ ${esc(t('free'))}</span></div>`:''}
+      </div>
+      <div class="blk"><h4>${esc(t('nutrition'))}</h4>
+        <div class="kc"><b>${fmt(p.kcal,0)}</b><span>${esc(t('kcal'))}</span></div>
+        <div class="sub" style="margin-top:0">${esc(t('per',{r:rac(p.racion)||'—'}))}</div>
+        <table class="nut">${row('protein',p.proteinas)}${row('carbs',p.hidratos)}${row('sugars',p.azucares,'g',1)}${row('fat',p.grasas)}${row('sat',p.saturadas,'g',1)}${row('salt',p.sal)}</table>
+      </div>
+      <div class="warn"><span>ⓘ</span><span>${p.ok?'':esc(t('pending'))+' '}${esc(t('dshort'))}</span></div>
+    </div>
+    <div class="cta" id="cta">${ctaHtml(id)}</div>`);
+}
+function ctaHtml(id){
+  const q=st.tray[id]||0;
+  return q?`<div style="display:flex;gap:10px;align-items:center"><div class="stepper" style="background:#F1EAE0;border-radius:18px;padding:8px 10px"><button data-dec="${id}">−</button><b>${q}</b><button data-inc="${id}">＋</button></div><button class="btn ok" data-open-tray>✓ ${esc(t('added'))}</button></div>`
+    :`<button class="btn" data-inc="${id}">＋ ${esc(t('add'))}</button>`;
+}
+function trayView(){
+  const {s,al}=totals(),ids=Object.keys(st.tray);
+  if(!ids.length){openSheet('tray',`<div class="pad"><div class="th"><h3>${esc(t('my'))}</h3></div><div class="empty"><div>🍽️</div>${esc(t('empty'))}</div></div>`);return}
+  const pct=Math.round(s.kcal/2000*100);
+  const AX=ALG.filter(a=>al[a]==='X'),AT=ALG.filter(a=>al[a]==='T');
+  const html=`<div class="pad">
+    <div class="th"><h3>${esc(t('my'))}</h3><button data-reset>${esc(t('reset'))}</button></div>
+    <div class="tot"><div class="big"><b>${fmt(s.kcal,0)}</b><span>${esc(t('kcal'))}</span></div>
+      <div class="meter"><i style="width:${Math.min(pct,100)}%"></i></div><small>${esc(t('ref',{p:pct}))}</small>
+      <div class="mac">
+        <div><b>${fmt(s.proteinas)} g</b><span>${esc(t('protein'))}</span></div>
+        <div><b>${fmt(s.hidratos)} g</b><span>${esc(t('carbs'))}</span></div>
+        <div><b>${fmt(s.azucares)} g</b><span>${esc(t('sugars'))}</span></div>
+        <div><b>${fmt(s.grasas)} g</b><span>${esc(t('fat'))}</span></div>
+        <div><b>${fmt(s.saturadas)} g</b><span>${esc(t('sat'))}</span></div>
+        <div><b>${fmt(s.sal,2)} g</b><span>${esc(t('salt'))}</span></div>
+      </div></div>
+    ${ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ti"><div class="tp" data-detail="${id}">${ico(p.categoria)}${imgTag(p)}</div><div class="tn" data-detail="${id}"><b>${esc(nm(p))}</b><small>${esc(rac(p.racion))} · ${fmt(p.kcal*st.tray[id],0)} ${esc(t('kcal'))}</small></div><div class="stepper"><button data-dec="${id}">−</button><b>${st.tray[id]}</b><button data-inc="${id}">＋</button></div></div>`}).join('')}
+    <div class="blk" style="margin-top:16px"><h4>${esc(t('inTray'))}</h4>
+      ${AX.length?`<div class="tags">${AX.map(a=>`<span class="tag">${AICO[a]} ${esc(an(a))}</span>`).join('')}</div>`:''}
+      ${AT.length?`<div class="sub">${esc(t('may'))}</div><div class="tags">${AT.map(a=>`<span class="tag t">${AICO[a]} ${esc(an(a))}</span>`).join('')}</div>`:''}
+      ${!AX.length&&!AT.length?`<div class="tags"><span class="tag ok">✓ ${esc(t('free'))}</span></div>`:''}
+    </div>
+    <div class="warn"><span>ⓘ</span><span>${esc(t('dshort'))}</span></div></div>`;
+  if(sheetKind==='tray'){const sc=$('#sbody').scrollTop;$('#sbody').innerHTML=html;$('#sbody').scrollTop=sc}else openSheet('tray',html);
+}
+function langView(){
+  openSheet('lang',`<h3 class="ltitle">${esc(t('lang'))}</h3><div class="langs">${LANGS.map(([c,f,n])=>`<button data-lang="${c}" class="${c===st.lang?'on':''}" dir="auto"><span class="f">${f}</span>${n}</button>`).join('')}</div>`);
+}
+
+/* ---------- acciones ---------- */
+function save(){store.set('tray',st.tray);store.set('mode',st.mode);store.set('sel',[...st.sel]);store.set('lang',st.lang)}
+function setQty(id,d){
+  const q=Math.max(0,(st.tray[id]||0)+d);if(q)st.tray[id]=q;else delete st.tray[id];save();
+  const el=document.querySelector(`.card[data-id="${id}"]`);if(el){const p=P.find(x=>x.id===id);el.outerHTML=card(p)}
+  renderBar();if(d>0){const b=$('#bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  if(sheetKind==='detail'&&openId===id)$('#cta').innerHTML=ctaHtml(id);
+  if(sheetKind==='tray')trayView();
+}
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);let el;
+  if(el=g('[data-add]')){const id=el.dataset.add;if(st.tray[id])detail(id);else setQty(id,1);return}
+  if(el=g('[data-inc]')){setQty(el.dataset.inc,1);return}
+  if(el=g('[data-dec]')){setQty(el.dataset.dec,-1);return}
+  if(el=g('[data-detail]')){detail(el.dataset.detail);return}
+  if(el=g('[data-open-tray]')){trayView();return}
+  if(el=g('[data-reset]')){st.tray={};save();renderGrid();renderBar();closeSheet();return}
+  if(el=g('[data-lang]')){st.lang=el.dataset.lang;save();render();closeSheet();return}
+  if(el=g('.card')){detail(el.dataset.id);return}
+  if(el=g('.a')){const a=el.dataset.a;st.sel.has(a)?st.sel.delete(a):st.sel.add(a);save();renderFilter();renderGrid();return}
+  if(el=g('#seg button')){st.mode=el.dataset.m;save();renderFilter();renderGrid();return}
+  if(el=g('#clear')){st.sel.clear();save();renderFilter();renderGrid();return}
+  if(el=g('.chip')){st.cat=el.dataset.c;renderCats();renderGrid();el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    const top=$('.search').getBoundingClientRect().top+scrollY-70;scrollTo({top,behavior:'smooth'});return}
+  if(g('#bar')){trayView();return}
+  if(g('#langbtn')){langView();return}
+  if(g('#x')||g('#scrim')){closeSheet();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.classList?.contains('card'))detail(e.target.dataset.id)});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderGrid()});
+// deslizar hacia abajo para cerrar
+(()=>{let y0=null;const sh=$('#sheet');sh.addEventListener('touchstart',e=>{if($('#sbody').scrollTop<=0)y0=e.touches[0].clientY},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d>0)sh.style.transform=`translateY(${d}px)`},{passive:true});
+ sh.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;sh.style.transform='';y0=null;if(d>110)closeSheet()})})();
+
+/* ---------- arranque ---------- */
+(()=>{
+  const nav=(navigator.language||'en').slice(0,2).toLowerCase(),map={iw:'he'};
+  const saved=store.get('lang',null),guess=map[nav]||nav;
+  st.lang=saved||(T[guess]?guess:'en');
+  st.mode=store.get('mode','sin');st.sel=new Set(store.get('sel',[]).filter(a=>ALG.includes(a)));st.tray=store.get('tray',{});
+  load();
+})();
+</script>
+</body>
+</html>
