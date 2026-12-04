@@ -9,7 +9,8 @@ Una web de una sola página para el buffet de desayuno. El cliente escanea un QR
 | `productos.xlsx` | **La base de datos.** Productos, categorías y textos. | **SÍ, es lo único que se mantiene** |
 | `fotos/` | Una foto por producto: `001.jpg`, `002.jpg`… (cuadrada, ~800 px) | Sí, al añadir productos |
 | `index.html` | La web (diseño + lógica) | No (solo para cambios de diseño) |
-| `lib/`, `fuentes/` | Librería para leer Excel y tipografías | No |
+| `lib/`, `tipos/`, `marca/` | Librería del Excel, tipografía Inter y logos | No |
+| `correo/` | Correo de invitación (HTML) y sus imágenes | No |
 | `.nojekyll` | Necesario para GitHub Pages | No |
 
 ## Reglas del Excel (pestaña `Productos`)
