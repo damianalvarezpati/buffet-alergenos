@@ -40,6 +40,7 @@ Pasos:
 ## Reglas al editar
 - **`productos.xlsx` es la fuente de verdad.** Edítalo con openpyxl, manteniendo los títulos de la fila 1 y los nombres de las pestañas. No lo regeneres con `herramientas/generar_excel.py`, porque ese script crea un Excel nuevo desde cero (`productos-generado.xlsx`) y perdería los cambios hechos a mano.
 - **Alérgenos:** `X` = contiene, `T` = trazas, vacío = no contiene. Los valores nutricionales van **por ración**, la de la columna `racion`.
+- **Dietas:** columnas `carne_o_pescado`, `cerdo` y `otro_origen_animal` (SI/NO). Vegetariano, vegano y sin cerdo se calculan con ellas y con los alérgenos; *sin azúcar*, con `azucares` (≤ 0,5 g por 100 g).
 - **`verificado = NO`** hasta que cocina lo confirme con la ficha del proveedor. No pongas `SI` por tu cuenta.
 - **Productos nuevos:** usa el siguiente `id` libre, `activo = SI`, nombre y descripción en los 10 idiomas, y la foto en `fotos/<id>.jpg`.
 - **Huecos de reserva:** las filas con `activo = NO` son reservas (panecillos especiales, galletas de temporada, etc.). Para usar una, cámbiale el nombre y ponla en `SI`.

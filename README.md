@@ -20,6 +20,7 @@ Una web de una sola página para el buffet de desayuno. El cliente escanea un QR
 - `categoria`: una de las claves de la pestaña `Categorias`.
 - Columnas de alérgenos (14): `X` = contiene · `T` = puede contener trazas · vacío = no contiene.
 - `racion` + columnas nutricionales: valores **por ración**, no por 100 g.
+- Columnas de dieta (3): `carne_o_pescado`, `cerdo` y `otro_origen_animal` (miel, gelatina…), con `SI` o `NO`. Con ellas y con los alérgenos la web calcula sola *Vegetariano*, *Vegano* y *Sin cerdo*. *Sin azúcar* sale de la columna `azucares`: 0,5 g o menos por 100 g. Están rellenadas como propuesta y **cocina debe revisarlas**.
 - `nombre_xx` / `descripcion_xx`: si un idioma está vacío, se muestra el inglés.
 - **No cambiar** los títulos de la fila 1 ni los nombres de las pestañas.
 
