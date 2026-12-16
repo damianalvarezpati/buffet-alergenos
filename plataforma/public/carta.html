@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>Buffet · Alérgenos</title>
+<style>
+/* Catalonia Hotels & Resorts · Brand Guidelines
+   Tipografía Inter (Light para titulares, Semibold para destacados)
+   Colores: Light Catalonia #F7F5F0 · Dark Catalonia #1F2022 · Blue Day #1E71E3 (acento) · Blue Night #183459
+   Rediseño 2026-12: tarjetas blancas redondeadas sobre fondo cálido, círculos de alérgenos de color con silueta blanca. */
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-ext-300-normal.woff2) format('woff2');font-weight:300;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(/tipos/inter-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(/tipos/inter-cyrillic-300-normal.woff2) format('woff2');font-weight:300;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/tipos/inter-cyrillic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/tipos/inter-cyrillic-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;src:url(/tipos/inter-cyrillic-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{
+  --bg:#F4F1EA;--cream:#F7F5F0;--card:#FFFFFF;--ink:#1F2022;--soft:#46536B;--line:#E4E0D7;--chip:#F1F4F9;
+  --blue:#1E71E3;--blue-bg:#E6EFFC;--night:#183459;
+  --amber:#8A5300;--amber-bg:#FEF6E8;--amber-line:#C27A12;--green:#1F6B43;--green-bg:#E8F5EE;
+  --shadow:0 1px 2px rgba(24,52,89,.06),0 12px 32px rgba(24,52,89,.10);
+  --shadow-s:0 1px 2px rgba(24,52,89,.05),0 6px 18px rgba(24,52,89,.06);
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Hebrew","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.col{max-width:720px;margin:0 auto}
+
+/* PORTADA: crema, foto fundida a la derecha, logo negro */
+.hero{position:relative;overflow:hidden;background:var(--cream);height:236px}
+.hero>img.foto{position:absolute;inset-inline-end:0;top:0;height:100%;width:64%;object-fit:cover;object-position:70% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 48%);mask-image:linear-gradient(90deg,transparent 0%,#000 48%)}
+[dir=rtl] .hero>img.foto{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 48%);mask-image:linear-gradient(270deg,transparent 0%,#000 48%)}
+.hero .in{position:relative;z-index:1;height:100%;max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px 44px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand img{width:224px;max-width:58vw;height:auto}
+.langbtn{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 10px;border-radius:99px;background:#fff;border:1px solid #D9DEE6;color:var(--night);font-weight:600;font-size:13px;flex:none}
+.langbtn .f{font-size:17px;line-height:1}
+.hero h1.long{font-size:25px}
+.hero h1{font-weight:300;font-size:31px;line-height:1.05;letter-spacing:-.02em;margin:0;max-width:min(200px,52vw);text-wrap:balance}
+.hero p{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--soft);max-width:min(200px,52vw)}
+
+/* TARJETAS DE FILTRO */
+.panel{position:relative;z-index:2;margin:0 12px;background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:16px 14px}
+.panel.first{margin-top:-26px}
+.panel+.panel{margin-top:12px}
+@media(min-width:744px){.panel{margin-inline:auto;max-width:720px}}
+.ph2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 12px}
+.ph2 h2{margin:0;font-size:18px;font-weight:600}
+.ph2 small{font-size:13px;color:var(--soft)}
+.clear{font-size:14px;font-weight:600;color:var(--blue);padding:4px 2px;visibility:hidden}
+.clear.show{visibility:visible}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:99px;padding:4px;height:46px}
+.seg button{border-radius:99px;font-weight:600;font-size:14px;color:var(--soft);transition:background .25s,color .25s}
+.seg button.on{background:var(--night);color:#fff}
+.con .seg button.on{background:var(--blue)}
+.hint{margin:10px 4px 12px;font-size:13.5px;color:var(--soft);min-height:20px;line-height:1.4}
+.hint b{color:var(--ink);font-weight:600}
+.circles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px}
+.circles.d4{grid-template-columns:repeat(4,1fr)}
+@media(min-width:560px){.circles{grid-template-columns:repeat(7,1fr)}.circles.d4{grid-template-columns:repeat(4,1fr)}}
+.a{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dot{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.dot svg{width:26px;height:26px}
+.a:active .dot{transform:scale(.9)}
+.a.on .dot{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--night)}
+.con .a.on .dot{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--blue)}
+.a .mk{position:absolute;top:-4px;inset-inline-end:-4px;width:20px;height:20px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;font-style:normal;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 2px #fff}
+.con .a .mk{background:var(--blue)}
+.a.on .mk{transform:scale(1)}
+.a>span:last-child{font-size:11.5px;line-height:1.2;text-align:center;color:var(--soft);max-width:72px}
+.a.on>span:last-child{color:var(--ink);font-weight:600}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;margin:16px 12px 0;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;box-shadow:0 6px 18px rgba(30,113,227,.28);width:calc(100% - 24px)}
+@media(min-width:744px){.go{max-width:720px;margin-inline:auto;display:flex}}
+.go:active{transform:scale(.98)}
+
+/* LISTA DEL BUFFET */
+.tools{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 88%,rgba(244,241,234,0));padding:14px 0 10px;margin-top:22px}
+.search{display:flex;align-items:center;gap:10px;height:46px;margin:0 16px;background:#fff;border-radius:14px;padding:0 14px;box-shadow:var(--shadow-s)}
+.search svg{flex:none}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:0;color:var(--ink);outline:none;min-width:0}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin:10px 16px 0}
+.active:empty{display:none}
+.fchip{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:99px;background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:600}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:38px;padding:0 14px;border-radius:99px;background:#fff;font-weight:500;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--night);color:#fff;font-weight:600}
+.tools .col,.wrap{max-width:720px;margin:0 auto}
+.wrap{padding:0 16px}
+main{padding-bottom:110px}
+.sec h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:300;font-size:28px;letter-spacing:-.02em;margin:22px 4px 12px}
+.sec h2 small{font-size:13px;font-weight:400;color:var(--soft);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:#fff;border-radius:20px;padding:8px;display:flex;flex-direction:column;box-shadow:var(--shadow-s);text-align:start;cursor:pointer;animation:pop .35s ease both;transition:transform .15s}
+.card:active{transform:scale(.98)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#EDEAE3;display:grid;place-items:center;font-size:46px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:10px 4px 2px;display:flex;flex-direction:column;gap:3px;flex:1}
+.nm{font-size:15px;font-weight:600;line-height:1.25}
+.meta{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+.mini{display:flex;align-items:center;flex-wrap:wrap;gap:3px;min-height:24px}
+.mini i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.mini i svg{width:12px;height:12px}
+.mini em{font-style:normal;font-size:11px;font-weight:600;color:var(--soft);margin-inline-start:2px}
+.pill{height:24px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.tr{background:var(--amber-bg);color:var(--amber)}
+.plus{flex:none;min-width:36px;height:36px;padding:0 8px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.plus.in{background:var(--night)}
+.plus:active{transform:scale(.88)}
+.empty{text-align:center;padding:44px 20px;color:var(--soft)}
+.empty div{font-size:40px;margin-bottom:8px}
+
+/* ANUNCIO CATALONIA REWARDS */
+.rw{display:flex;flex-direction:column;gap:14px;margin:22px 0 4px;padding:20px 18px 18px;border-radius:22px;background:var(--blue);color:#fff;text-align:start;width:100%}
+.rw .lg{width:200px;height:auto}
+.rw .hl{font-weight:300;font-size:22px;line-height:1.18}
+.rw .ics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.rw .ics span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;line-height:1.25}
+.rw .ics img{width:28px;height:28px}
+.rw .bt{height:44px;border:1px solid #fff;border-radius:12px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+footer{padding:26px 22px 150px;color:var(--soft);font-size:13px;line-height:1.6;max-width:720px;margin:0 auto}
+footer h3{font-weight:300;color:var(--ink);font-size:22px;margin:0 0 6px}
+footer .flogo{width:180px;height:auto;margin:22px 0 0;opacity:.85}
+
+/* BARRA MI DESAYUNO */
+.bar{position:fixed;inset-inline:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 16px 0 10px;border-radius:18px;background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(30,113,227,.35);transform:translateY(150%);transition:transform .4s cubic-bezier(.3,1.2,.5,1);max-width:720px;margin:0 auto}
+.bar.show{transform:none}
+.bar .l{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.bar .n{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:15px;font-weight:700}
+.bar .k{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.04)}}
+
+/* HOJAS */
+.scrim{position:fixed;inset:0;background:rgba(24,30,44,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:41;max-height:92vh;background:var(--card);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .42s cubic-bezier(.25,1,.4,1);display:flex;flex-direction:column;max-width:640px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.18);overflow:hidden}
+.sheet.show{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:#D5D9E0;margin:10px auto 6px;flex:0 0 auto}
+.x{position:absolute;top:24px;inset-inline-end:22px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.12);color:var(--ink)}
+.body{overflow-y:auto;padding:0 0 max(18px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.dimg{position:relative;margin:0 12px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#EDEAE3;display:grid;place-items:center;font-size:80px}
+.dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pad{padding:0 20px}
+.dcat{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--blue)}
+.dname{font-weight:300;font-size:27px;line-height:1.12;letter-spacing:-.015em;margin:0 0 8px}
+.ddesc{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 6px}
+.lbl{margin:16px 0 10px;font-size:13px;font-weight:600;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{height:38px;padding:0 12px 0 4px;border-radius:99px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.tag i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.tag i svg{width:18px;height:18px}
+.trace{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:18px;border:1.5px dashed var(--amber-line);background:var(--amber-bg);color:var(--amber);font-size:13px;font-weight:600;margin-top:10px;line-height:1.35}
+.okpill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;background:var(--green-bg);color:var(--green);font-size:13px;font-weight:600}
+.nutg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.kbox{background:var(--blue-bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:var(--night)}
+.kbox b{font-weight:300;font-size:34px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kbox span{font-size:12px;font-weight:600}
+.tiles{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tiles div{background:var(--bg);border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:1px}
+.tiles b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.tiles span{font-size:11px;color:var(--soft)}
+.fine{font-size:12px;color:var(--soft);margin:8px 0 0;line-height:1.45}
+.warn{font-size:12.5px;color:var(--soft);line-height:1.5;margin:16px 0 4px;display:flex;gap:8px}
+.cta{position:sticky;bottom:0;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),var(--card) 28%)}
+.btn{width:100%;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border-radius:16px;font-weight:600;font-size:16px;box-shadow:0 6px 18px rgba(30,113,227,.28);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.dark{background:var(--night);box-shadow:none}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--chip);border-radius:12px;padding:2px}
+.stepper button{width:32px;height:32px;border-radius:10px;font-size:17px;color:var(--night);display:grid;place-items:center}
+.stepper button+b+button{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(24,52,89,.12)}
+.stepper b{min-width:18px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* MI DESAYUNO */
+.th{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;padding-inline-end:52px}
+.th h3{font-weight:300;font-size:30px;letter-spacing:-.015em;margin:0;line-height:1}
+.th button{color:var(--soft);font-weight:600;font-size:13px;background:var(--chip);height:36px;padding:0 12px;border-radius:99px}
+.tot{background:var(--night);color:#fff;border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.tot .big{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tot .big p{margin:0;display:flex;align-items:baseline;gap:8px}
+.tot .big b{font-weight:300;font-size:56px;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tot .big small{font-size:12.5px;opacity:.85;text-align:end;line-height:1.4;max-width:46%}
+.macro{display:flex;height:8px;gap:3px}
+.macro i{border-radius:99px;min-width:4px}
+.leg{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:8px;height:8px;border-radius:50%}
+.list{margin-top:12px;background:#fff;border-radius:22px;border:1px solid var(--line)}
+.ti{display:flex;align-items:center;gap:12px;padding:8px 12px}
+.ti .tp{width:46px;height:46px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:#EDEAE3;display:grid;place-items:center;font-size:22px;position:relative}
+.ti .tp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ti .tn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.ti .tn b{font-size:14px;font-weight:600;line-height:1.25}
+.ti .tn small{color:var(--soft);font-size:12px}
+.anote{margin:6px 12px 10px;padding:10px 12px;background:var(--amber-bg);border-radius:14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:#5C3A00}
+.anote.ok{background:var(--green-bg);color:var(--green)}
+.rw.inside{margin:16px 0 6px}
+
+/* REWARDS (hoja) */
+.rwh{background:var(--blue);color:#fff;padding:18px 20px 24px;border-radius:0 0 32px 32px;margin-top:-6px}
+.rwh img{width:240px;height:auto;margin:6px 0 16px}
+.rwh h3{margin:0;font-weight:300;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.rwh p{margin:10px 0 0;font-size:15px;line-height:1.45;opacity:.92}
+.rwl{margin:16px 16px 0;border-radius:22px;border:1px solid var(--line);padding:4px 0}
+.rwl div{display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:14px;font-weight:500;line-height:1.35}
+.rwl span{width:38px;height:38px;border-radius:12px;background:var(--blue-bg);display:grid;place-items:center;flex:none}
+.rwl img{width:22px;height:22px}
+.rwn{font-size:12px;color:var(--soft);text-align:center;margin:10px 0 0}
+
+/* IDIOMAS */
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 26px}
+.langs button{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--bg);font-weight:500;font-size:16px;text-align:start}
+.langs button.on{background:var(--night);color:#fff}
+.langs .f{font-size:22px}
+.ltitle{font-weight:300;font-size:30px;margin:8px 20px 0}
+
+.loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--cream);z-index:99;transition:opacity .4s}
+.loading.hide{opacity:0;pointer-events:none}
+.loading img,.loading .ltxt{width:200px;height:auto;animation:pulse 1.4s ease-in-out infinite}
+.ltxt{font-weight:300;letter-spacing:.32em;font-size:22px;text-align:center;color:var(--dark,#1F2022)}
+.brand .btxt,footer .ftxt{font-weight:300;letter-spacing:.22em;text-transform:uppercase;font-size:17px;line-height:1.3}
+footer .ftxt{display:block;margin:22px 0 0;opacity:.85}
+@keyframes pulse{50%{opacity:.35}}
+.err{max-width:520px;margin:40px auto;padding:22px;background:#fff;border-radius:16px;font-size:15px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><span class="ltxt">CATALONIA</span></div>
+
+<header class="hero">
+  <img class="foto" src="/fotos/portada-crema.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <div class="top">
+      <div class="brand" id="brand"></div>
+      <button class="langbtn" id="langbtn"><span class="f" id="langflag">🌐</span><span id="langcode">ES</span></button>
+    </div>
+    <div>
+      <h1 id="t_title"></h1>
+      <p id="t_sub"></p>
+    </div>
+  </div>
+</header>
+
+<section class="panel first sin" id="filter">
+  <div class="ph2"><h2 id="t_alg"></h2><button class="clear" id="clear"></button></div>
+  <div class="seg" id="seg">
+    <button data-m="sin" class="on" id="b_sin"></button>
+    <button data-m="con" id="b_con"></button>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="circles" id="alg"></div>
+</section>
+
+<section class="panel" id="dietp">
+  <div class="ph2"><h2 id="t_diet"></h2><small id="t_dietsub"></small></div>
+  <div class="circles d4" id="diet"></div>
+</section>
+
+<button class="go" id="go"><span id="t_go"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+
+<div class="tools" id="lista">
+  <div class="col">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46536B" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
+    <div class="active" id="active"></div>
+    <div class="cats" id="catrow"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer id="foot"></footer>
+
+<button class="bar" id="bar">
+  <span class="l"><span class="n" id="bar_n"></span><span id="bar_t"></span></span>
+  <span class="k"><span id="bar_k"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <button class="x" id="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="body" id="sbody"></div>
+</div>
+
+<script>
+/* ============================================================
+   BUFFET · ALÉRGENOS
+   Los datos se leen de productos.xlsx (misma carpeta).
+   No hace falta tocar este archivo para cambiar productos.
+   ============================================================ */
+const LANGS=[
+ ['es','🇪🇸','Español'],['en','🇬🇧','English'],['de','🇩🇪','Deutsch'],['fr','🇫🇷','Français'],
+ ['it','🇮🇹','Italiano'],['he','🇮🇱','עברית'],['ru','🇷🇺','Русский'],['zh','🇨🇳','中文'],['ro','🇷🇴','Română'],['cs','🇨🇿','Čeština']];
+const ALG=['gluten','crustaceos','huevo','pescado','cacahuete','soja','lacteos','frutos_cascara','apio','mostaza','sesamo','sulfitos','altramuces','moluscos'];
+const AICO={gluten:'🌾',crustaceos:'🦐',huevo:'🥚',pescado:'🐟',cacahuete:'🥜',soja:'🫘',lacteos:'🥛',frutos_cascara:'🌰',apio:'🥬',mostaza:'🫙',sesamo:'🥯',sulfitos:'🍷',altramuces:'🌼',moluscos:'🦪'};
+const AN={
+ es:['Gluten','Crustáceos','Huevo','Pescado','Cacahuete','Soja','Lácteos','Frutos de cáscara','Apio','Mostaza','Sésamo','Sulfitos','Altramuces','Moluscos'],
+ en:['Gluten','Crustaceans','Egg','Fish','Peanut','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'],
+ de:['Gluten','Krebstiere','Ei','Fisch','Erdnuss','Soja','Milch','Schalenfrüchte','Sellerie','Senf','Sesam','Sulfite','Lupinen','Weichtiere'],
+ fr:['Gluten','Crustacés','Œuf','Poisson','Arachide','Soja','Lait','Fruits à coque','Céleri','Moutarde','Sésame','Sulfites','Lupin','Mollusques'],
+ it:['Glutine','Crostacei','Uova','Pesce','Arachidi','Soia','Latte','Frutta a guscio','Sedano','Senape','Sesamo','Solfiti','Lupini','Molluschi'],
+ he:['גלוטן','סרטנים','ביצה','דג','בוטנים','סויה','חלב','אגוזים','סלרי','חרדל','שומשום','סולפיטים','תורמוס','רכיכות'],
+ ru:['Глютен','Ракообразные','Яйца','Рыба','Арахис','Соя','Молоко','Орехи','Сельдерей','Горчица','Кунжут','Сульфиты','Люпин','Моллюски'],
+ ro:['Gluten','Crustacee','Ou','Pește','Arahide','Soia','Lapte','Fructe cu coajă','Țelină','Muștar','Susan','Sulfiți','Lupin','Moluște'],
+ cs:['Lepek','Korýši','Vejce','Ryby','Arašídy','Sója','Mléko','Skořápkové plody','Celer','Hořčice','Sezam','Siřičitany','Vlčí bob','Měkkýši'],
+ zh:['麸质','甲壳类','蛋','鱼','花生','大豆','乳制品','坚果','芹菜','芥末','芝麻','亚硫酸盐','羽扇豆','软体动物']};
+const T={
+es:{eyebrow:'Desayuno buffet',title:'Desayuna tranquilo.',sub:'Marca tus alérgenos y mira al momento qué puedes tomar.',sin:'Sin',con:'Con',hintSin:'Sin <b>{a}</b>',hintCon:'Con <b>{a}</b>',hint0Sin:'Toca lo que <b>no</b> puedes tomar',hint0Con:'Toca lo que quieres <b>buscar</b>',clear:'Borrar',all:'Todo',search:'Buscar en el buffet…',count:'{n} productos',none:'Nada por aquí. Prueba con otro filtro.',traces:'Trazas',contains:'Contiene',may:'Puede contener trazas',free:'Sin alérgenos declarados',allergens:'Alérgenos',nutrition:'Valor nutricional',per:'Por ración · {r}',energy:'Energía',protein:'Proteínas',carbs:'Hidratos de carbono',sugars:'de los cuales azúcares',fat:'Grasas',sat:'de las cuales saturadas',salt:'Sal',add:'Añadir a mi desayuno',added:'En tu desayuno',my:'Mi desayuno',items:'{n} productos',item1:'1 producto',empty:'Tu bandeja está vacía. Toca ＋ en cualquier producto.',ref:'{p} % de una dieta de referencia de 2.000 kcal',inTray:'Alérgenos de tu desayuno',reset:'Vaciar',pending:'Información pendiente de verificación por cocina.',dshort:'Si tienes una alergia o intolerancia grave, consulta siempre a nuestro personal antes de servirte.',dtitle:'Información importante',dlong:'La información sobre alérgenos (Reglamento UE 1169/2011) y los valores nutricionales son orientativos y se basan en las fichas de nuestros proveedores y en nuestras recetas. En un buffet los clientes comparten utensilios, por lo que no podemos descartar la contaminación cruzada. Los valores nutricionales son aproximados y se refieren a la ración indicada. Ante cualquier duda, pregunta a nuestro personal: estaremos encantados de ayudarte.',updated:'Actualizado: {d}',lang:'Idioma',close:'Cerrar',kcal:'kcal',err:'No se han podido cargar los productos. Abre la web desde su dirección (https://…), no como archivo.'},
+en:{eyebrow:'Breakfast buffet',title:'Breakfast, worry-free.',sub:'Tap your allergens and instantly see what you can enjoy.',sin:'Without',con:'With',hintSin:'Without <b>{a}</b>',hintCon:'With <b>{a}</b>',hint0Sin:'Tap what you <b>can’t</b> eat',hint0Con:'Tap what you want to <b>find</b>',clear:'Clear',all:'All',search:'Search the buffet…',count:'{n} items',none:'Nothing here. Try another filter.',traces:'Traces',contains:'Contains',may:'May contain traces',free:'No declared allergens',allergens:'Allergens',nutrition:'Nutrition',per:'Per serving · {r}',energy:'Energy',protein:'Protein',carbs:'Carbohydrates',sugars:'of which sugars',fat:'Fat',sat:'of which saturates',salt:'Salt',add:'Add to my breakfast',added:'In your breakfast',my:'My breakfast',items:'{n} items',item1:'1 item',empty:'Your tray is empty. Tap ＋ on any item.',ref:'{p}% of a 2,000 kcal reference diet',inTray:'Allergens in your breakfast',reset:'Clear',pending:'Information pending verification by our kitchen.',dshort:'If you have a severe allergy or intolerance, always ask our staff before serving yourself.',dtitle:'Important information',dlong:'Allergen information (EU Regulation 1169/2011) and nutritional values are for guidance only and are based on our suppliers’ specifications and our recipes. At a buffet, guests share serving utensils, so we cannot rule out cross-contamination. Nutritional values are approximate and refer to the serving shown. If in doubt, please ask our staff — we’ll be happy to help.',updated:'Updated: {d}',lang:'Language',close:'Close',kcal:'kcal',err:'Products could not be loaded. Open the site from its web address (https://…), not as a file.'},
+de:{eyebrow:'Frühstücksbuffet',title:'Entspannt frühstücken.',sub:'Allergene antippen und sofort sehen, was Sie genießen können.',sin:'Ohne',con:'Mit',hintSin:'Ohne <b>{a}</b>',hintCon:'Mit <b>{a}</b>',hint0Sin:'Tippen Sie an, was Sie <b>nicht</b> vertragen',hint0Con:'Tippen Sie an, was Sie <b>suchen</b>',clear:'Löschen',all:'Alle',search:'Im Buffet suchen…',count:'{n} Produkte',none:'Keine Treffer. Versuchen Sie einen anderen Filter.',traces:'Spuren',contains:'Enthält',may:'Kann Spuren enthalten von',free:'Keine deklarierten Allergene',allergens:'Allergene',nutrition:'Nährwerte',per:'Pro Portion · {r}',energy:'Energie',protein:'Eiweiß',carbs:'Kohlenhydrate',sugars:'davon Zucker',fat:'Fett',sat:'davon gesättigte Fettsäuren',salt:'Salz',add:'Zu meinem Frühstück',added:'In Ihrem Frühstück',my:'Mein Frühstück',items:'{n} Produkte',item1:'1 Produkt',empty:'Ihr Tablett ist leer. Tippen Sie bei einem Produkt auf ＋.',ref:'{p} % einer Referenzmenge von 2.000 kcal',inTray:'Allergene in Ihrem Frühstück',reset:'Leeren',pending:'Angaben werden noch von der Küche geprüft.',dshort:'Bei schweren Allergien oder Unverträglichkeiten fragen Sie bitte immer unser Personal, bevor Sie sich bedienen.',dtitle:'Wichtige Hinweise',dlong:'Die Allergenangaben (EU-Verordnung 1169/2011) und Nährwerte dienen der Orientierung und beruhen auf den Spezifikationen unserer Lieferanten und unseren Rezepturen. Am Buffet werden Vorlegebestecke gemeinsam genutzt, daher können Kreuzkontaminationen nicht ausgeschlossen werden. Die Nährwerte sind Näherungswerte und beziehen sich auf die angegebene Portion. Bei Fragen hilft Ihnen unser Personal gern weiter.',updated:'Stand: {d}',lang:'Sprache',close:'Schließen',kcal:'kcal',err:'Die Produkte konnten nicht geladen werden. Bitte die Seite über ihre Webadresse (https://…) öffnen, nicht als Datei.'},
+fr:{eyebrow:'Petit-déjeuner buffet',title:'Petit-déjeuner serein.',sub:'Touchez vos allergènes et voyez aussitôt ce que vous pouvez déguster.',sin:'Sans',con:'Avec',hintSin:'Sans <b>{a}</b>',hintCon:'Avec <b>{a}</b>',hint0Sin:'Touchez ce que vous ne pouvez <b>pas</b> manger',hint0Con:'Touchez ce que vous <b>cherchez</b>',clear:'Effacer',all:'Tout',search:'Rechercher dans le buffet…',count:'{n} produits',none:'Aucun résultat. Essayez un autre filtre.',traces:'Traces',contains:'Contient',may:'Peut contenir des traces de',free:'Aucun allergène déclaré',allergens:'Allergènes',nutrition:'Valeurs nutritionnelles',per:'Par portion · {r}',energy:'Énergie',protein:'Protéines',carbs:'Glucides',sugars:'dont sucres',fat:'Matières grasses',sat:'dont acides gras saturés',salt:'Sel',add:'Ajouter à mon petit-déjeuner',added:'Dans votre petit-déjeuner',my:'Mon petit-déjeuner',items:'{n} produits',item1:'1 produit',empty:'Votre plateau est vide. Touchez ＋ sur un produit.',ref:'{p} % d’un apport de référence de 2 000 kcal',inTray:'Allergènes de votre petit-déjeuner',reset:'Vider',pending:'Informations en cours de vérification par la cuisine.',dshort:'En cas d’allergie ou d’intolérance sévère, demandez toujours à notre personnel avant de vous servir.',dtitle:'Informations importantes',dlong:'Les informations sur les allergènes (règlement UE 1169/2011) et les valeurs nutritionnelles sont données à titre indicatif, d’après les fiches de nos fournisseurs et nos recettes. Au buffet, les ustensiles de service sont partagés : nous ne pouvons exclure une contamination croisée. Les valeurs nutritionnelles sont approximatives et se rapportent à la portion indiquée. En cas de doute, notre personnel se fera un plaisir de vous aider.',updated:'Mise à jour : {d}',lang:'Langue',close:'Fermer',kcal:'kcal',err:'Impossible de charger les produits. Ouvrez le site depuis son adresse web (https://…), pas comme fichier.'},
+it:{eyebrow:'Colazione a buffet',title:'Colazione in serenità.',sub:'Tocca i tuoi allergeni e scopri subito cosa puoi gustare.',sin:'Senza',con:'Con',hintSin:'Senza <b>{a}</b>',hintCon:'Con <b>{a}</b>',hint0Sin:'Tocca ciò che <b>non</b> puoi mangiare',hint0Con:'Tocca ciò che vuoi <b>cercare</b>',clear:'Cancella',all:'Tutto',search:'Cerca nel buffet…',count:'{n} prodotti',none:'Nessun risultato. Prova un altro filtro.',traces:'Tracce',contains:'Contiene',may:'Può contenere tracce di',free:'Nessun allergene dichiarato',allergens:'Allergeni',nutrition:'Valori nutrizionali',per:'Per porzione · {r}',energy:'Energia',protein:'Proteine',carbs:'Carboidrati',sugars:'di cui zuccheri',fat:'Grassi',sat:'di cui saturi',salt:'Sale',add:'Aggiungi alla mia colazione',added:'Nella tua colazione',my:'La mia colazione',items:'{n} prodotti',item1:'1 prodotto',empty:'Il tuo vassoio è vuoto. Tocca ＋ su un prodotto.',ref:'{p}% di un’assunzione di riferimento di 2.000 kcal',inTray:'Allergeni della tua colazione',reset:'Svuota',pending:'Informazioni in attesa di verifica da parte della cucina.',dshort:'In caso di allergia o intolleranza grave, chiedi sempre al nostro personale prima di servirti.',dtitle:'Informazioni importanti',dlong:'Le informazioni sugli allergeni (Regolamento UE 1169/2011) e i valori nutrizionali sono indicativi e si basano sulle schede dei nostri fornitori e sulle nostre ricette. Al buffet gli utensili sono condivisi, quindi non possiamo escludere contaminazioni crociate. I valori nutrizionali sono approssimativi e si riferiscono alla porzione indicata. Per qualsiasi dubbio, il nostro personale è a tua disposizione.',updated:'Aggiornato: {d}',lang:'Lingua',close:'Chiudi',kcal:'kcal',err:'Impossibile caricare i prodotti. Apri il sito dal suo indirizzo web (https://…), non come file.'},
+he:{eyebrow:'ארוחת בוקר במזנון',title:'ארוחת בוקר בראש שקט.',sub:'סמנו את האלרגנים שלכם וראו מיד מה אפשר לאכול.',sin:'בלי',con:'עם',hintSin:'בלי <b>{a}</b>',hintCon:'עם <b>{a}</b>',hint0Sin:'סמנו מה אתם <b>לא</b> יכולים לאכול',hint0Con:'סמנו מה אתם <b>מחפשים</b>',clear:'ניקוי',all:'הכול',search:'חיפוש במזנון…',count:'{n} מוצרים',none:'לא נמצא דבר. נסו מסנן אחר.',traces:'עקבות',contains:'מכיל',may:'עשוי להכיל עקבות של',free:'ללא אלרגנים מוצהרים',allergens:'אלרגנים',nutrition:'ערכים תזונתיים',per:'למנה · {r}',energy:'אנרגיה',protein:'חלבונים',carbs:'פחמימות',sugars:'מתוכן סוכרים',fat:'שומנים',sat:'מתוכם רוויים',salt:'מלח',add:'הוספה לארוחת הבוקר שלי',added:'בארוחת הבוקר שלך',my:'ארוחת הבוקר שלי',items:'{n} מוצרים',item1:'מוצר אחד',empty:'המגש ריק. הקישו ＋ על מוצר כלשהו.',ref:'{p}% מצריכת ייחוס של 2,000 קק״ל',inTray:'אלרגנים בארוחת הבוקר שלך',reset:'ריקון',pending:'המידע ממתין לאימות המטבח.',dshort:'אם יש לכם אלרגיה או רגישות חמורה, פנו תמיד לצוות שלנו לפני שאתם מגישים לעצמכם.',dtitle:'מידע חשוב',dlong:'המידע על אלרגנים (תקנה האירופית 1169/2011) והערכים התזונתיים הם להתרשמות בלבד ומבוססים על מפרטי הספקים ועל המתכונים שלנו. במזנון האורחים חולקים כלי הגשה, ולכן איננו יכולים לשלול זיהום צולב. הערכים התזונתיים משוערים ומתייחסים למנה המצוינת. בכל שאלה, הצוות שלנו ישמח לעזור.',updated:'עודכן: {d}',lang:'שפה',close:'סגירה',kcal:'קק״ל',err:'לא ניתן לטעון את המוצרים. פתחו את האתר מכתובת האינטרנט שלו (https://…), לא כקובץ.'},
+ru:{eyebrow:'Завтрак «шведский стол»',title:'Завтрак без забот.',sub:'Отметьте аллергены и сразу увидите, что вам подходит.',sin:'Без',con:'С',hintSin:'Без: <b>{a}</b>',hintCon:'С: <b>{a}</b>',hint0Sin:'Отметьте то, что вам <b>нельзя</b>',hint0Con:'Отметьте то, что хотите <b>найти</b>',clear:'Сбросить',all:'Всё',search:'Поиск по буфету…',count:'Продуктов: {n}',none:'Ничего не найдено. Попробуйте другой фильтр.',traces:'Следы',contains:'Содержит',may:'Может содержать следы',free:'Аллергены не заявлены',allergens:'Аллергены',nutrition:'Пищевая ценность',per:'На порцию · {r}',energy:'Энергия',protein:'Белки',carbs:'Углеводы',sugars:'в т. ч. сахара',fat:'Жиры',sat:'в т. ч. насыщенные',salt:'Соль',add:'Добавить в мой завтрак',added:'В вашем завтраке',my:'Мой завтрак',items:'Продуктов: {n}',item1:'1 продукт',empty:'Поднос пуст. Нажмите ＋ на любом продукте.',ref:'{p}% от суточной нормы 2000 ккал',inTray:'Аллергены вашего завтрака',reset:'Очистить',pending:'Информация ожидает проверки кухней.',dshort:'При тяжёлой аллергии или непереносимости всегда обращайтесь к нашему персоналу, прежде чем взять блюдо.',dtitle:'Важная информация',dlong:'Информация об аллергенах (Регламент ЕС 1169/2011) и пищевая ценность носят ознакомительный характер и основаны на спецификациях поставщиков и наших рецептах. На шведском столе гости пользуются общими приборами, поэтому мы не можем исключить перекрёстное загрязнение. Пищевая ценность приблизительна и указана для порции. Если у вас есть вопросы, наш персонал с радостью поможет.',updated:'Обновлено: {d}',lang:'Язык',close:'Закрыть',kcal:'ккал',err:'Не удалось загрузить продукты. Откройте сайт по веб-адресу (https://…), а не как файл.'},
+ro:{eyebrow:'Mic dejun bufet',title:'Mic dejun fără griji.',sub:'Atinge alergenii tăi și vezi imediat ce poți savura.',sin:'Fără',con:'Cu',hintSin:'Fără <b>{a}</b>',hintCon:'Cu <b>{a}</b>',hint0Sin:'Atinge ce <b>nu</b> poți mânca',hint0Con:'Atinge ce vrei să <b>găsești</b>',clear:'Șterge',all:'Tot',search:'Caută în bufet…',count:'{n} produse',none:'Niciun rezultat. Încearcă alt filtru.',traces:'Urme',contains:'Conține',may:'Poate conține urme de',free:'Fără alergeni declarați',allergens:'Alergeni',nutrition:'Valori nutriționale',per:'Per porție · {r}',energy:'Energie',protein:'Proteine',carbs:'Carbohidrați',sugars:'din care zaharuri',fat:'Grăsimi',sat:'din care saturate',salt:'Sare',add:'Adaugă la micul meu dejun',added:'În micul tău dejun',my:'Micul meu dejun',items:'{n} produse',item1:'1 produs',empty:'Tava ta e goală. Atinge ＋ pe orice produs.',ref:'{p}% dintr-o dietă de referință de 2.000 kcal',inTray:'Alergenii din micul tău dejun',reset:'Golește',pending:'Informații în curs de verificare de către bucătărie.',dshort:'Dacă ai o alergie sau o intoleranță severă, întreabă întotdeauna personalul nostru înainte de a te servi.',dtitle:'Informații importante',dlong:'Informațiile despre alergeni (Regulamentul UE 1169/2011) și valorile nutriționale au caracter orientativ și se bazează pe fișele furnizorilor noștri și pe rețetele noastre. La bufet, ustensilele de servire sunt comune, așa că nu putem exclude contaminarea încrucișată. Valorile nutriționale sunt aproximative și se referă la porția indicată. Pentru orice întrebare, personalul nostru te ajută cu plăcere.',updated:'Actualizat: {d}',lang:'Limbă',close:'Închide',kcal:'kcal',err:'Produsele nu au putut fi încărcate. Deschide site-ul de la adresa sa web (https://…), nu ca fișier.'},
+cs:{eyebrow:'Snídaňový bufet',title:'Snídaně bez starostí.',sub:'Označte své alergeny a hned uvidíte, co si můžete dát.',sin:'Bez',con:'S',hintSin:'Bez: <b>{a}</b>',hintCon:'S: <b>{a}</b>',hint0Sin:'Označte, co <b>nesmíte</b> jíst',hint0Con:'Označte, co chcete <b>najít</b>',clear:'Smazat',all:'Vše',search:'Hledat v bufetu…',count:'Produktů: {n}',none:'Nic nenalezeno. Zkuste jiný filtr.',traces:'Stopy',contains:'Obsahuje',may:'Může obsahovat stopy',free:'Bez deklarovaných alergenů',allergens:'Alergeny',nutrition:'Výživové hodnoty',per:'Na porci · {r}',energy:'Energie',protein:'Bílkoviny',carbs:'Sacharidy',sugars:'z toho cukry',fat:'Tuky',sat:'z toho nasycené',salt:'Sůl',add:'Přidat do mé snídaně',added:'Ve vaší snídani',my:'Moje snídaně',items:'Produktů: {n}',item1:'1 produkt',empty:'Váš tác je prázdný. Klepněte na ＋ u libovolného produktu.',ref:'{p} % referenčního příjmu 2 000 kcal',inTray:'Alergeny ve vaší snídani',reset:'Vyprázdnit',pending:'Údaje čekají na ověření kuchyní.',dshort:'Máte-li závažnou alergii nebo intoleranci, zeptejte se vždy před výběrem našeho personálu.',dtitle:'Důležité informace',dlong:'Informace o alergenech (nařízení EU 1169/2011) a výživové hodnoty jsou orientační a vycházejí ze specifikací našich dodavatelů a našich receptur. U bufetu hosté sdílejí servírovací náčiní, proto nelze vyloučit křížovou kontaminaci. Výživové hodnoty jsou přibližné a vztahují se k uvedené porci. S jakýmkoli dotazem vám rád pomůže náš personál.',updated:'Aktualizováno: {d}',lang:'Jazyk',close:'Zavřít',kcal:'kcal',err:'Produkty se nepodařilo načíst. Otevřete stránku z její webové adresy (https://…), ne jako soubor.'},
+zh:{eyebrow:'自助早餐',title:'安心享用早餐',sub:'点选您的过敏原，立即查看可以享用的食物。',sin:'不含',con:'含有',hintSin:'不含 <b>{a}</b>',hintCon:'含有 <b>{a}</b>',hint0Sin:'点选您<b>不能</b>食用的过敏原',hint0Con:'点选您想<b>查找</b>的过敏原',clear:'清除',all:'全部',search:'搜索自助餐…',count:'{n} 种食品',none:'没有结果，请尝试其他筛选。',traces:'微量',contains:'含有',may:'可能含有微量',free:'无申报过敏原',allergens:'过敏原',nutrition:'营养成分',per:'每份 · {r}',energy:'能量',protein:'蛋白质',carbs:'碳水化合物',sugars:'其中糖',fat:'脂肪',sat:'其中饱和脂肪',salt:'盐',add:'加入我的早餐',added:'已在您的早餐中',my:'我的早餐',items:'{n} 种食品',item1:'1 种食品',empty:'您的托盘是空的。点击任意食品上的 ＋。',ref:'占 2000 千卡参考摄入量的 {p}%',inTray:'您早餐中的过敏原',reset:'清空',pending:'信息待厨房核实。',dshort:'如您有严重过敏或不耐受，取餐前请务必咨询我们的工作人员。',dtitle:'重要信息',dlong:'过敏原信息（欧盟第1169/2011号法规）和营养成分仅供参考，依据供应商的产品说明及我们的食谱。自助餐的取餐用具为共用，因此无法排除交叉污染。营养成分为近似值，按所示份量计算。如有疑问，请随时咨询我们的工作人员。',updated:'更新：{d}',lang:'语言',close:'关闭',kcal:'千卡',err:'无法加载食品数据。请通过网址（https://…）打开本网站，而不是作为文件打开。'}};
+// Textos del rediseño (se suman a los de arriba). "title" y "sub" sustituyen a los antiguos.
+const T2={
+es:{title:'Tu desayuno, a tu manera.',sub:'Alérgenos y dietas, en un toque.',diet:'Mi dieta',dietSub:'Solo lo que encaja contigo',d_vegetariano:'Vegetariano',d_vegano:'Vegano',d_cerdo:'Sin cerdo',d_azucar:'Sin azúcar',go:'Ver lo que puedo tomar',freeShort:'Sin alérgenos',rwHead:'¿Vuelves a viajar? El precio más bajo, solo en la web.',rwFree:'Alta gratis',rw1:'Mejor precio garantizado',rw2:'Gana dinero con cada reserva',rw3:'Upgrade gratuito',rw4:'Cancelación gratuita',rwBtn:'Quiero ser Rewards',rwTitle:'El precio más bajo, solo aquí.',rwSub:'Date de alta gratis y disfruta de todos los beneficios.',rwNote:'O pregunta en recepción · Ventajas según nivel y disponibilidad',ofDay:'de una dieta de 2.000 kcal'},
+en:{title:'Your breakfast, your way.',sub:'Allergens and diets, in one tap.',diet:'My diet',dietSub:'Only what suits you',d_vegetariano:'Vegetarian',d_vegano:'Vegan',d_cerdo:'No pork',d_azucar:'No sugar',go:'See what I can have',freeShort:'No allergens',rwHead:'Travelling again? The lowest price, only on our website.',rwFree:'Free to join',rw1:'Best price guaranteed',rw2:'Earn money on every booking',rw3:'Free upgrade',rw4:'Free cancellation',rwBtn:'Join Rewards',rwTitle:'The lowest price, only here.',rwSub:'Join for free and enjoy every benefit.',rwNote:'Or ask at reception · Benefits depend on level and availability',ofDay:'of a 2,000 kcal diet'},
+de:{title:'Ihr Frühstück, Ihre Wahl.',sub:'Allergene und Ernährung mit einem Tipp.',diet:'Meine Ernährung',dietSub:'Nur, was zu Ihnen passt',d_vegetariano:'Vegetarisch',d_vegano:'Vegan',d_cerdo:'Ohne Schwein',d_azucar:'Ohne Zucker',go:'Passende Produkte ansehen',freeShort:'Ohne Allergene',rwHead:'Wieder unterwegs? Der beste Preis nur auf unserer Website.',rwFree:'Kostenlos anmelden',rw1:'Bestpreisgarantie',rw2:'Bei jeder Buchung Geld verdienen',rw3:'Kostenloses Upgrade',rw4:'Kostenlose Stornierung',rwBtn:'Rewards-Mitglied werden',rwTitle:'Der beste Preis – nur hier.',rwSub:'Melden Sie sich kostenlos an und genießen Sie alle Vorteile.',rwNote:'Oder an der Rezeption fragen · Vorteile je nach Stufe und Verfügbarkeit',ofDay:'einer 2.000-kcal-Ernährung'},
+fr:{title:'Votre petit-déjeuner, à votre façon.',sub:'Allergènes et régimes, en un geste.',diet:'Mon régime',dietSub:'Seulement ce qui vous convient',d_vegetariano:'Végétarien',d_vegano:'Végan',d_cerdo:'Sans porc',d_azucar:'Sans sucre',go:'Voir ce que je peux prendre',freeShort:'Sans allergènes',rwHead:'Vous repartez ? Le meilleur prix, uniquement sur notre site.',rwFree:'Inscription gratuite',rw1:'Meilleur prix garanti',rw2:'Gagnez de l’argent à chaque réservation',rw3:'Surclassement gratuit',rw4:'Annulation gratuite',rwBtn:'Devenir membre Rewards',rwTitle:'Le meilleur prix, seulement ici.',rwSub:'Inscrivez-vous gratuitement et profitez de tous les avantages.',rwNote:'Ou demandez à la réception · Avantages selon le niveau et la disponibilité',ofDay:'d’un apport de 2 000 kcal'},
+it:{title:'La tua colazione, a modo tuo.',sub:'Allergeni e diete, con un tocco.',diet:'La mia dieta',dietSub:'Solo ciò che fa per te',d_vegetariano:'Vegetariano',d_vegano:'Vegano',d_cerdo:'Senza maiale',d_azucar:'Senza zucchero',go:'Vedi cosa posso prendere',freeShort:'Senza allergeni',rwHead:'Viaggi di nuovo? Il prezzo più basso, solo sul nostro sito.',rwFree:'Iscrizione gratuita',rw1:'Miglior prezzo garantito',rw2:'Guadagna a ogni prenotazione',rw3:'Upgrade gratuito',rw4:'Cancellazione gratuita',rwBtn:'Diventa membro Rewards',rwTitle:'Il prezzo più basso, solo qui.',rwSub:'Iscriviti gratis e goditi tutti i vantaggi.',rwNote:'Oppure chiedi alla reception · Vantaggi in base a livello e disponibilità',ofDay:'di una dieta da 2.000 kcal'},
+he:{title:'ארוחת הבוקר שלך, בדרך שלך.',sub:'אלרגנים ותזונה בנגיעה אחת.',diet:'התזונה שלי',dietSub:'רק מה שמתאים לך',d_vegetariano:'צמחוני',d_vegano:'טבעוני',d_cerdo:'ללא חזיר',d_azucar:'ללא סוכר',go:'הצגת המוצרים המתאימים',freeShort:'ללא אלרגנים',rwHead:'נוסעים שוב? המחיר הנמוך ביותר, רק באתר שלנו.',rwFree:'הצטרפות חינם',rw1:'המחיר הטוב ביותר מובטח',rw2:'מרוויחים כסף על כל הזמנה',rw3:'שדרוג חינם',rw4:'ביטול חינם',rwBtn:'הצטרפו ל-Rewards',rwTitle:'המחיר הנמוך ביותר, רק כאן.',rwSub:'הצטרפו בחינם ותיהנו מכל ההטבות.',rwNote:'או שאלו בקבלה · ההטבות לפי דרגה וזמינות',ofDay:'מתזונה של 2,000 קק״ל'},
+ru:{title:'Ваш завтрак — по-вашему.',sub:'Аллергены и диеты в одно касание.',diet:'Моё питание',dietSub:'Только то, что вам подходит',d_vegetariano:'Вегетарианское',d_vegano:'Веганское',d_cerdo:'Без свинины',d_azucar:'Без сахара',go:'Показать, что мне можно',freeShort:'Без аллергенов',rwHead:'Снова в путь? Лучшая цена — только на нашем сайте.',rwFree:'Бесплатная регистрация',rw1:'Гарантия лучшей цены',rw2:'Возврат денег с каждой брони',rw3:'Бесплатное повышение категории',rw4:'Бесплатная отмена',rwBtn:'Стать участником Rewards',rwTitle:'Лучшая цена — только здесь.',rwSub:'Зарегистрируйтесь бесплатно и пользуйтесь всеми преимуществами.',rwNote:'Или спросите на ресепшене · Преимущества зависят от уровня и наличия',ofDay:'от рациона 2000 ккал'},
+zh:{title:'您的早餐，随您心意。',sub:'过敏原与饮食偏好，一点即选。',diet:'我的饮食',dietSub:'只显示适合您的食物',d_vegetariano:'素食',d_vegano:'纯素',d_cerdo:'不含猪肉',d_azucar:'无糖',go:'查看我可以吃的',freeShort:'无过敏原',rwHead:'再次出行？最低价格，仅在官网。',rwFree:'免费加入',rw1:'最优价格保证',rw2:'每次预订都能赚钱',rw3:'免费升级',rw4:'免费取消',rwBtn:'加入 Rewards',rwTitle:'最低价格，仅此一处。',rwSub:'免费注册，尽享所有礼遇。',rwNote:'或咨询前台 · 礼遇视会员等级及供应情况而定',ofDay:'占 2000 千卡饮食'},
+ro:{title:'Micul tău dejun, cum îți place.',sub:'Alergeni și diete, dintr-o atingere.',diet:'Dieta mea',dietSub:'Doar ce ți se potrivește',d_vegetariano:'Vegetarian',d_vegano:'Vegan',d_cerdo:'Fără porc',d_azucar:'Fără zahăr',go:'Vezi ce pot mânca',freeShort:'Fără alergeni',rwHead:'Călătorești din nou? Cel mai mic preț, doar pe site-ul nostru.',rwFree:'Înscriere gratuită',rw1:'Cel mai bun preț garantat',rw2:'Câștigi bani la fiecare rezervare',rw3:'Upgrade gratuit',rw4:'Anulare gratuită',rwBtn:'Devino membru Rewards',rwTitle:'Cel mai mic preț, doar aici.',rwSub:'Înscrie-te gratuit și bucură-te de toate beneficiile.',rwNote:'Sau întreabă la recepție · Beneficii în funcție de nivel și disponibilitate',ofDay:'dintr-o dietă de 2.000 kcal'},
+cs:{title:'Vaše snídaně, po vašem.',sub:'Alergeny a strava jedním klepnutím.',diet:'Moje strava',dietSub:'Jen to, co vám vyhovuje',d_vegetariano:'Vegetariánské',d_vegano:'Veganské',d_cerdo:'Bez vepřového',d_azucar:'Bez cukru',go:'Zobrazit, co si můžu dát',freeShort:'Bez alergenů',rwHead:'Znovu na cestách? Nejnižší cena jen na našem webu.',rwFree:'Registrace zdarma',rw1:'Záruka nejlepší ceny',rw2:'Vydělávejte s každou rezervací',rw3:'Upgrade zdarma',rw4:'Zrušení zdarma',rwBtn:'Stát se členem Rewards',rwTitle:'Nejnižší cena, jen tady.',rwSub:'Zaregistrujte se zdarma a užívejte si všechny výhody.',rwNote:'Nebo se zeptejte na recepci · Výhody podle úrovně a dostupnosti',ofDay:'z 2 000 kcal'}};
+for(const l in T2)Object.assign(T[l],T2[l]);
+
+// Iconos por categoría (si añades una categoría nueva, sin icono sale 🍽️)
+const CATICO={showcooking:'🍳',tes:'🫖',azucar:'🍬',cafe:'☕',panaderia:'🥖',bolleria:'🥐',galletas:'🍪',bizcochos:'🍰',untables:'🍯',embutidos:'🥓',quesos:'🧀',ensalada:'🥗',salsas:'🥫',yogures:'🥛',cereales:'🥣',frutos_secos:'🥜',semillas:'🌻',fruta:'🍎',fruta_cortada:'🍉',calientes:'🥘'};
+const ico=k=>(C.find(c=>c.clave===k)||{}).icono||CATICO[k]||'🍽️';
+// Traducción de palabras de la columna "racion"
+const RW={
+ en:{ud:'pc',uds:'pcs',taza:'cup',vaso:'glass',rebanada:'slice',porción:'serving',sobre:'sachet',dosis:'dose',rodaja:'slice',huevos:'eggs'},
+ de:{ud:'Stk.',uds:'Stk.',taza:'Tasse',vaso:'Glas',rebanada:'Scheibe',porción:'Portion',sobre:'Beutel',dosis:'Portion',rodaja:'Scheibe',huevos:'Eier'},
+ fr:{ud:'pièce',uds:'pièces',taza:'tasse',vaso:'verre',rebanada:'tranche',porción:'portion',sobre:'sachet',dosis:'dose',rodaja:'rondelle',huevos:'œufs'},
+ it:{ud:'pz',uds:'pz',taza:'tazza',vaso:'bicchiere',rebanada:'fetta',porción:'porzione',sobre:'bustina',dosis:'dose',rodaja:'fetta',huevos:'uova'},
+ he:{ud:'יח׳',uds:'יח׳',taza:'כוס',vaso:'כוס',rebanada:'פרוסה',porción:'מנה',sobre:'שקית',dosis:'מנה',rodaja:'פרוסה',huevos:'ביצים'},
+ ru:{ud:'шт.',uds:'шт.',taza:'чашка',vaso:'стакан',rebanada:'ломтик',porción:'порция',sobre:'пакетик',dosis:'доза',rodaja:'долька',huevos:'яйца'},
+ ro:{ud:'buc.',uds:'buc.',taza:'ceașcă',vaso:'pahar',rebanada:'felie',porción:'porție',sobre:'plic',dosis:'doză',rodaja:'felie',huevos:'ouă'},
+ cs:{ud:'ks',uds:'ks',taza:'šálek',vaso:'sklenice',rebanada:'plátek',porción:'porce',sobre:'sáček',dosis:'dávka',rodaja:'plátek',huevos:'vejce'},
+ zh:{ud:'个',uds:'个',taza:'杯',vaso:'杯',rebanada:'片',porción:'份',sobre:'包',dosis:'份',rodaja:'片',huevos:'个鸡蛋'}};
+const rac=r=>{const m=RW[st.lang];if(!m||!r)return r||'';return String(r).replace(/[A-Za-zÁÉÍÓÚáéíóúñ]+/g,w=>m[w.toLowerCase()]||w)};
+const ICO={"gluten": ["#E0A93A", "M12 22V9M12 9c-1.5-.6-2.3-2-2.3-3.5 1.5.3 2.3 1.8 2.3 3.5zm0 0c1.5-.6 2.3-2 2.3-3.5-1.5.3-2.3 1.8-2.3 3.5zM12 13c-1.7-.6-2.6-2-2.6-3.7 1.7.3 2.6 2 2.6 3.7zm0 0c1.7-.6 2.6-2 2.6-3.7-1.7.3-2.6 2-2.6 3.7zM12 17c-1.7-.6-2.6-2-2.6-3.7 1.7.3 2.6 2 2.6 3.7zm0 0c1.7-.6 2.6-2 2.6-3.7-1.7.3-2.6 2-2.6 3.7zM12 5.5V2.5"], "crustaceos": ["#DF6A42", "M12 10v8M10 9.5h4v6a2 2 0 0 1-4 0zM10.5 17.5 9 21M13.5 17.5 15 21M12 17.5V21M10 9.5 7 5.5M14 9.5l3-4M7 5.5 5.5 2.5M7 5.5 9 3M17 5.5l1.5-3M17 5.5 15 3M10 12H7.5M10 14.5H7.5M14 12h2.5M14 14.5h2.5"], "huevo": ["#E99E4A", "M12 3.5c-3.3 0-5.8 5-5.8 9.7a5.8 5.8 0 0 0 11.6 0C17.8 8.5 15.3 3.5 12 3.5zM9.6 9.8c.4-1.3 1-2.2 1.8-2.8"], "pescado": ["#3E9C95", "M6.5 12C9 8.5 12 7 15 7c3 0 5 2.2 6 5-1 2.8-3 5-6 5-3 0-6-1.5-8.5-5zM6.5 12 3 8.5v7zM17.5 10.5h.01M12 8.3c.9 1.2.9 6.2 0 7.4"], "cacahuete": ["#B08D69", "M12 2.5a4 4 0 0 0-4 4c0 1.8 1 2.6 1 4s-1 2.2-1 4a4 4 0 0 0 8 0c0-1.8-1-2.6-1-4s1-2.2 1-4a4 4 0 0 0-4-4zM10.6 6.5h.01M13.4 8h.01M10.6 15h.01M13.4 13.5h.01M10.4 10.5h3.2"], "soja": ["#7DB563", "M7.5 4C6 6 10.5 19.5 13.5 21c1.6.6 4.6-1 4-3-1-3.2-6-15.5-8-15.5-.8 0-1.5.5-2 1.5zM8.5 6.5a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M10.6 12a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M12.8 17.4a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0"], "lacteos": ["#4FB0E2", "M10 2.5h4V5l1.5 2.5V20a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20V7.5L10 5zM8.5 11h7M8.5 16.5h7"], "frutos_cascara": ["#A9845F", "M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9zM12 3v18M9 7.5c1.2 1 1.2 2.5 0 3.5s-1.2 2.5 0 3.5M15 7.5c-1.2 1-1.2 2.5 0 3.5s1.2 2.5 0 3.5"], "apio": ["#7DB563", "M10.3 21.5c-.4-4-.4-8.5.5-12.5M13.7 21.5c.4-4 .4-8.5-.5-12.5M10.8 9h2.4M12 9c-.4-2.5-1.6-4.5-3.3-5.8-.4 2.2.6 4.3 2.2 5.8M12 9c.4-2.5 1.6-4.5 3.3-5.8.4 2.2-.6 4.3-2.2 5.8M12 9V2.5"], "mostaza": ["#E99E4A", "M11 2.5h2l.5 3h-3zM9.5 5.5h5l1 3v11a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-11zM8.5 12h7"], "sesamo": ["#3E9C95", "M8 6c0-1.2.7-2 1.5-2S11 4.8 11 6s-.7 2-1.5 2S8 7.2 8 6zM13 6c0-1.2.7-2 1.5-2S16 4.8 16 6s-.7 2-1.5 2S13 7.2 13 6zM5.5 11.5c0-1.2.7-2 1.5-2s1.5.8 1.5 2-.7 2-1.5 2-1.5-.8-1.5-2zM10.5 11.5c0-1.2.7-2 1.5-2s1.5.8 1.5 2-.7 2-1.5 2-1.5-.8-1.5-2zM15.5 11.5c0-1.2.7-2 1.5-2s1.5.8 1.5 2-.7 2-1.5 2-1.5-.8-1.5-2zM8 17c0-1.2.7-2 1.5-2s1.5.8 1.5 2-.7 2-1.5 2S8 18.2 8 17zM13 17c0-1.2.7-2 1.5-2s1.5.8 1.5 2-.7 2-1.5 2-1.5-.8-1.5-2z"], "sulfitos": ["#4FB0E2", "M9.5 3h5M10.5 3v6L5.5 18.5A1.7 1.7 0 0 0 7 21h10a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3M7.6 15h8.8M10.5 18h.01M13.5 17.6h.01"], "altramuces": ["#E0A93A", "M3.5 10a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M11.5 14.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M6 8.3c.5-.9 1.3-1.5 2.2-1.7M14 12.8c.5-.9 1.3-1.5 2.2-1.7"], "moluscos": ["#DF6A42", "M12 20 4.5 11a8 8 0 0 1 15 0zM12 20V7M12 20 8.3 7.8M12 20l3.7-12.2M12 20 5.6 9.2M12 20l6.4-10.8M9.5 20h5"], "vegetariano": ["#5E9E4A", "M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19c3-4 6-7 10-9"], "vegano": ["#2F7D55", "M12 21v-8M12 13c0-4-2.5-7-7-7 0 4 2.5 7 7 7zM12 13c0-5 3-8.5 7.5-8.5 0 5-3 8.5-7.5 8.5z"], "cerdo": ["#D9798D", "M5 12.5a7 6 0 1 0 14 0 7 6 0 1 0-14 0M9.5 14a2.5 1.7 0 1 0 5 0 2.5 1.7 0 1 0-5 0M6.6 8.2 5.5 4.5l3.6 2M17.4 8.2l1.1-3.7-3.6 2M9.5 10.5h.01M14.5 10.5h.01M3.5 3.5l17 17"], "azucar": ["#8B62B0", "M12 3.5 5 7.3v9.4l7 3.8 7-3.8V7.3zM5 7.3l7 3.8 7-3.8M12 11.1v9.4M3.5 3.5l17 17"]};
+const DIETS=['vegetariano','vegano','cerdo','azucar'];
+// Página oficial de Catalonia Rewards (idiomas que tiene la web; el resto, en inglés)
+const RW_URL=l=>'https://www.cataloniahotels.com/'+(['es','en','de','fr','it','ru'].includes(l)?l:'en')+'/rewards';
+const svg=(k,w=26)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k][1]}"/></svg>`;
+const col=k=>ICO[k][0];
+const NUTS=['kcal','proteinas','hidratos','azucares','grasas','saturadas','sal'];
+const $=s=>document.querySelector(s);
+const st={lang:'es',mode:'sin',sel:new Set(),diet:new Set(),cat:'all',q:'',tray:{}};
+let P=[],C=[],TX={},HOTEL={},openId=null,sheetKind=null;
+
+const store={get(k,d){try{const v=localStorage.getItem('bfa_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bfa_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=(k,v={})=>{let s=(T[st.lang]||T.en)[k]??T.en[k]??k;for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const an=k=>AN[st.lang][ALG.indexOf(k)];
+const dn=k=>t('d_'+k);
+const nm=p=>p['nombre_'+st.lang]||p.nombre_en||p.nombre_es;
+const ds=p=>p['descripcion_'+st.lang]||p.descripcion_en||p.descripcion_es||'';
+const cn=c=>c?(c[st.lang]||c.en||c.es):'';
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
+const fmt=(v,d=1)=>{const n=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return n.toLocaleString(st.lang==='zh'?'zh-CN':st.lang,{maximumFractionDigits:d})};
+const has=(p,a)=>p.al[a]==='X';
+const tr=(p,a)=>p.al[a]==='T';
+const yes=v=>String(v??'').trim().toUpperCase().startsWith('S');
+const photo=p=>p.foto||'';
+const imgTag=p=>photo(p)?`<img src="${esc(photo(p))}" alt="" loading="lazy" onerror="this.remove()">`:'';
+
+/* ---------- dietas ----------
+   Vegetariano: sin carne ni pescado (columna carne_o_pescado) y sin pescado, crustáceos ni moluscos.
+   Vegano: vegetariano, sin huevo ni lácteos y sin otro origen animal (miel, gelatina…).
+   Sin cerdo: columna cerdo distinta de SI.
+   Sin azúcar: 0,5 g de azúcares o menos por 100 g (o por ración si la ración no indica gramos). */
+function gramos(r){const m=String(r||'').match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);return m?num(m[1]):0}
+const DIET={
+  vegetariano:p=>!yes(p.carne_o_pescado)&&!has(p,'pescado')&&!has(p,'crustaceos')&&!has(p,'moluscos'),
+  vegano:p=>DIET.vegetariano(p)&&!has(p,'huevo')&&!has(p,'lacteos')&&!yes(p.otro_origen_animal),
+  cerdo:p=>!yes(p.cerdo),
+  azucar:p=>{const g=gramos(p.racion);return g?p.azucares/g*100<=0.5:p.azucares<=0.5}
+};
+
+/* ---------- datos ---------- */
+async function load(){
+  // Los datos de este hotel vienen de la plataforma: /h/<hotel> → /api/carta/<hotel>
+  let D;
+  try{
+    const slug=decodeURIComponent(location.pathname.split('/').filter(Boolean)[1]||'');
+    const r=await fetch('/api/carta/'+encodeURIComponent(slug),{cache:'no-cache'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    D=await r.json();
+  }catch(e){
+    console.error('No se pudo leer la carta:',e);
+    document.body.innerHTML='<div class="err">⚠️ '+esc(t('err'))+'</div>';return;
+  }
+  const rows=n=>D[n]||[];
+  HOTEL=D.hotel||{};
+  C=rows('Categorias').filter(c=>c.clave).map(c=>({...c,clave:String(c.clave).trim()}));
+  rows('Textos').forEach(r=>{if(r.clave)TX[String(r.clave).trim()]=r});
+  P=rows('Productos').filter(p=>p.id!==''&&String(p.activo).trim().toUpperCase()!=='NO').map(p=>{
+    const o={...p,id:String(p.id).trim().padStart(3,'0'),categoria:String(p.categoria).trim(),foto:String(p.foto||'').trim(),al:{}};
+    ALG.forEach(a=>{const v=String(p[a]||'').trim().toUpperCase();o.al[a]=v.startsWith('X')?'X':v.startsWith('T')?'T':''});
+    NUTS.forEach(n=>o[n]=num(p[n]));
+    o.ok=String(p.verificado).trim().toUpperCase()==='SI';
+    return o});
+  const order=Object.fromEntries(C.map((c,i)=>[c.clave,i]));
+  P.sort((a,b)=>(order[a.categoria]??99)-(order[b.categoria]??99)||a.id.localeCompare(b.id));
+  for(const id in st.tray)if(!P.find(p=>p.id===id))delete st.tray[id];
+  render();setTimeout(()=>$('#loading').classList.add('hide'),150);
+}
+
+/* ---------- filtro ---------- */
+function visible(){
+  const sel=[...st.sel],dt=[...st.diet],q=st.q.trim().toLowerCase();
+  return P.filter(p=>{
+    if(st.cat!=='all'&&p.categoria!==st.cat)return false;
+    if(q&&![nm(p),p.nombre_es,p.nombre_en,p.nombre_de].join(' ').toLowerCase().includes(q))return false;
+    if(!dt.every(d=>DIET[d](p)))return false;
+    if(!sel.length)return true;
+    return st.mode==='sin'?sel.every(a=>!has(p,a)):sel.some(a=>has(p,a)||tr(p,a));
+  });
+}
+const tracesHit=p=>st.mode==='sin'&&[...st.sel].some(a=>tr(p,a));
+
+/* ---------- render ---------- */
+function render(){
+  const L=st.lang;
+  document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+  const tx=k=>TX[k]&&(TX[k][L]||TX[k].en||TX[k].es);
+  const hn=tx('nombre_hotel')||'Catalonia';
+  // Logo del hotel (subido en la plataforma) o, si no hay, su nombre en letra
+  $('#brand').innerHTML=HOTEL.logo?`<img id="hotel" src="${esc(HOTEL.logo)}" alt="${esc(hn)}">`:`<span class="btxt">${esc(hn)}</span>`;
+  document.title=hn+' · '+t('eyebrow');
+  const lg=LANGS.find(x=>x[0]===L);$('#langflag').textContent=lg[1];$('#langcode').textContent=L.toUpperCase();
+  $('#langbtn').setAttribute('aria-label',t('lang')+': '+lg[2]);
+  $('#t_title').textContent=tx('titulo')||t('title');$('#t_sub').textContent=tx('subtitulo')||t('sub');fitTitle();
+  $('#t_alg').textContent=t('allergens');$('#t_diet').textContent=t('diet');$('#t_dietsub').textContent=t('dietSub');$('#t_go').textContent=t('go');
+  $('#b_sin').textContent=t('sin');$('#b_con').textContent=t('con');
+  $('#q').placeholder=t('search');$('#clear').textContent=t('clear');
+  renderFilter();renderCats();renderGrid();renderBar();renderFoot();
+}
+// Si el título no cabe entre el logo y la tarjeta (idiomas con palabras largas), se reduce
+function fitTitle(){const h=$('#t_title');h.classList.remove('long');
+  if(h.getBoundingClientRect().top<$('.top').getBoundingClientRect().bottom+12)h.classList.add('long')}
+addEventListener('resize',fitTitle);
+function circle(k,label,on,mark){
+  return `<button class="a${on?' on':''}" data-${ALG.includes(k)?'a':'d'}="${k}" aria-pressed="${on}"><span class="dot" style="background:${col(k)}">${svg(k)}<em class="mk">${mark}</em></span><span>${esc(label)}</span></button>`;
+}
+function renderFilter(){
+  const f=$('#filter');f.classList.toggle('sin',st.mode==='sin');f.classList.toggle('con',st.mode==='con');
+  $('#b_sin').classList.toggle('on',st.mode==='sin');$('#b_con').classList.toggle('on',st.mode==='con');
+  $('#b_sin').setAttribute('aria-pressed',st.mode==='sin');$('#b_con').setAttribute('aria-pressed',st.mode==='con');
+  $('#alg').innerHTML=ALG.map(a=>circle(a,an(a),st.sel.has(a),st.mode==='sin'?'✕':'✓')).join('');
+  $('#diet').innerHTML=DIETS.map(d=>circle(d,dn(d),st.diet.has(d),'✓')).join('');
+  const sel=[...st.sel];
+  $('#hint').innerHTML=sel.length?t(st.mode==='sin'?'hintSin':'hintCon',{a:esc(sel.map(an).join(', '))}):t(st.mode==='sin'?'hint0Sin':'hint0Con');
+  $('#clear').classList.toggle('show',sel.length+st.diet.size>0);
+  renderActive();
+}
+function renderActive(){
+  const x='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  $('#active').innerHTML=[...st.sel].map(a=>`<button class="fchip" data-a="${a}">${esc(t(st.mode)+' '+an(a))}${x}</button>`).join('')+
+    [...st.diet].map(d=>`<button class="fchip" data-d="${d}">${esc(dn(d))}${x}</button>`).join('');
+}
+function renderCats(){
+  const used=new Set(P.map(p=>p.categoria));
+  $('#catrow').innerHTML=`<button class="chip${st.cat==='all'?' on':''}" data-c="all">${esc(t('all'))}</button>`+
+    C.filter(c=>used.has(c.clave)).map(c=>`<button class="chip${st.cat===c.clave?' on':''}" data-c="${esc(c.clave)}">${esc(cn(c))}</button>`).join('');
+}
+function card(p){
+  const q=st.tray[p.id]||0,als=ALG.filter(a=>has(p,a));
+  const mini=tracesHit(p)?`<span class="pill tr">⚠︎ ${esc(t('traces'))}</span>`
+    :als.length?`<span class="mini">${als.slice(0,4).map(a=>`<i style="background:${col(a)}" title="${esc(an(a))}">${svg(a,12)}</i>`).join('')}${als.length>4?`<em>+${als.length-4}</em>`:''}</span>`
+    :`<span class="pill ok">✓ ${esc(t('freeShort'))}</span>`;
+  return `<div class="card" data-id="${p.id}" role="button" tabindex="0">
+    <div class="ph">${ico(p.categoria)}${imgTag(p)}</div>
+    <div class="cb"><span class="nm">${esc(nm(p))}</span><span class="meta">${esc(rac(p.racion))}${p.kcal?' · '+fmt(p.kcal,0)+' '+esc(t('kcal')):''}</span>
+      <div class="row">${mini}<button class="plus${q?' in':''}" data-add="${p.id}" aria-label="${esc(t('add'))}">${q?'×'+q:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}</button></div></div>
+  </div>`;
+}
+function rwBanner(cls=''){
+  const ic=['descuento-generico','cds-r-icon-travelcash','cds-r-icon-upgrade','cds-r-icon-24h'];
+  return `<button class="rw ${cls}" data-rewards>
+    <span style="display:flex;align-items:center;justify-content:space-between;gap:10px"><img class="lg" src="/marca/rewards/logo-blanco.svg" alt="Catalonia Rewards"><span style="font-size:11px;font-weight:600;opacity:.9;white-space:nowrap">${esc(t('rwFree'))}</span></span>
+    <span class="hl">${esc(t('rwHead'))}</span>
+    <span class="ics">${ic.map((f,i)=>`<span><img src="/marca/rewards/blanco-${f}.svg" alt="">${esc(t('rw'+(i+1)))}</span>`).join('')}</span>
+    <span class="bt">${esc(t('rwBtn'))}</span></button>`;
+}
+function renderGrid(){
+  const V=visible();
+  if(!V.length){$('#main').innerHTML=`<div class="empty"><div>🥐</div>${esc(t('none'))}</div>`+rwBanner();return}
+  const byCat={};V.forEach(p=>(byCat[p.categoria]=byCat[p.categoria]||[]).push(p));
+  const keys=[...C.map(c=>c.clave),...Object.keys(byCat).filter(k=>!C.find(c=>c.clave===k))].filter(k=>byCat[k]);
+  // El anuncio de Rewards va después de la segunda categoría (o al final si hay menos)
+  const at=Math.min(2,keys.length);
+  $('#main').innerHTML=keys.map((k,i)=>{const c=C.find(x=>x.clave===k),n=byCat[k].length;
+    return `<section class="sec"><h2>${esc(cn(c)||k)}<small>${esc(n===1?t('item1'):t('count',{n}))}</small></h2><div class="grid">${byCat[k].map(card).join('')}</div></section>`+(i+1===at?rwBanner():'')}).join('');
+}
+function totals(){
+  const s={n:0};NUTS.forEach(n=>s[n]=0);const al={};
+  for(const id in st.tray){const p=P.find(x=>x.id===id),q=st.tray[id];if(!p)continue;s.n+=q;NUTS.forEach(n=>s[n]+=p[n]*q);
+    ALG.forEach(a=>{if(has(p,a))al[a]='X';else if(tr(p,a)&&!al[a])al[a]='T'})}
+  return {s,al};
+}
+function renderBar(){
+  const {s}=totals(),b=$('#bar');
+  b.classList.toggle('show',s.n>0);
+  $('#bar_n').textContent=s.n;$('#bar_t').textContent=t('my');
+  $('#bar_k').textContent=fmt(s.kcal,0)+' '+t('kcal');
+}
+function renderFoot(){
+  const d=TX.fecha_actualizacion&&(TX.fecha_actualizacion[st.lang]||TX.fecha_actualizacion.es);
+  $('#foot').innerHTML=`<h3>${esc(t('dtitle'))}</h3><p>${esc(t('dshort'))}</p><p>${esc(t('dlong'))}</p>${d?`<p>${esc(t('updated',{d}))}</p>`:''}${HOTEL.logo?`<img class="flogo" src="${esc(HOTEL.logo)}" alt="">`:`<span class="ftxt">${esc(TX.nombre_hotel&&TX.nombre_hotel.es||'')}</span>`}`;
+}
+
+/* ---------- hojas ---------- */
+function openSheet(kind,html){sheetKind=kind;$('#sbody').innerHTML=html;$('#sbody').scrollTop=0;$('#sheet').classList.add('show');$('#scrim').classList.add('show');document.body.classList.add('lock');$('#x').style.display=kind==='detail'?'':'none'}
+function closeSheet(){$('#sheet').classList.remove('show');$('#scrim').classList.remove('show');document.body.classList.remove('lock');sheetKind=null;openId=null}
+const tag=a=>`<span class="tag" style="background:${col(a)}26;color:var(--ink)"><i style="background:${col(a)}">${svg(a,18)}</i>${esc(an(a))}</span>`;
+function algBlock(X,Tr){
+  return (X.length?`<div class="tags">${X.map(tag).join('')}</div>`:'')+
+    (Tr.length?`<div class="trace">${esc(t('may'))}: ${esc(Tr.map(an).join(', '))}</div>`:'')+
+    (!X.length&&!Tr.length?`<span class="okpill">✓ ${esc(t('free'))}</span>`:'');
+}
+function detail(id){
+  const p=P.find(x=>x.id===id);if(!p)return;openId=id;
+  const c=C.find(x=>x.clave===p.categoria),X=ALG.filter(a=>has(p,a)),Tr=ALG.filter(a=>tr(p,a));
+  const pct=Math.round(p.kcal/2000*100);
+  const tile=(k,v,d=1)=>`<div><b>${fmt(v,d)} g</b><span>${esc(t(k))}</span></div>`;
+  openSheet('detail',`
+    <div class="dimg">${ico(p.categoria)}${imgTag(p)}</div>
+    <div class="pad">
+      <div class="dcat">${esc(cn(c))}</div>
+      <h2 class="dname">${esc(nm(p))}</h2>
+      ${ds(p)?`<p class="ddesc">${esc(ds(p))}</p>`:''}
+      <div class="lbl">${esc(X.length?t('contains'):t('allergens'))}</div>
+      ${algBlock(X,Tr)}
+      <div class="lbl">${esc(t('nutrition'))}</div>
+      <div class="nutg"><div class="kbox"><b>${fmt(p.kcal,0)}</b><span>${esc(t('kcal'))} · ${pct} %</span></div>
+        <div class="tiles">${tile('protein',p.proteinas)}${tile('carbs',p.hidratos)}${tile('fat',p.grasas)}${tile('salt',p.sal,2)}</div></div>
+      <p class="fine">${esc(t('per',{r:rac(p.racion)||'—'}))} · ${esc(t('sugars'))} ${fmt(p.azucares)} g · ${esc(t('sat'))} ${fmt(p.saturadas)} g</p>
+      <div class="warn"><span>ⓘ</span><span>${p.ok?'':esc(t('pending'))+' '}${esc(t('dshort'))}</span></div>
+    </div>
+    <div class="cta" id="cta">${ctaHtml(id)}</div>`);
+}
+function ctaHtml(id){
+  const q=st.tray[id]||0;
+  return q?`<div style="display:flex;gap:10px;align-items:center"><div class="stepper" style="padding:6px"><button data-dec="${id}" aria-label="−">−</button><b>${q}</b><button data-inc="${id}" aria-label="+">＋</button></div><button class="btn dark" data-open-tray>✓ ${esc(t('added'))}</button></div>`
+    :`<button class="btn" data-inc="${id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t('add'))}</button>`;
+}
+function trayView(){
+  const {s,al}=totals(),ids=Object.keys(st.tray);
+  if(!ids.length){openSheet('tray',`<div class="pad"><div class="th"><h3>${esc(t('my'))}</h3></div><div class="empty"><div>🍽️</div>${esc(t('empty'))}</div>${rwBanner('inside')}</div>`);return}
+  const pct=Math.round(s.kcal/2000*100);
+  // Reparto de energía: proteínas e hidratos 4 kcal/g, grasas 9 kcal/g
+  const ep=s.proteinas*4,eh=s.hidratos*4,eg=s.grasas*9,et=ep+eh+eg||1;
+  const AX=ALG.filter(a=>al[a]==='X'),AT=ALG.filter(a=>al[a]==='T');
+  const note=AX.length||AT.length
+    ?`<div class="anote"><span>⚠︎</span><span>${AX.length?`<b>${esc(t('contains'))}</b> ${esc(AX.map(an).join(', '))}. `:''}${AT.length?`${esc(t('may'))}: ${esc(AT.map(an).join(', '))}.`:''}</span></div>`
+    :`<div class="anote ok"><span>✓</span><span>${esc(t('free'))}</span></div>`;
+  const html=`<div class="pad">
+    <div class="th"><h3>${esc(t('my'))}</h3><button data-reset>${esc(t('reset'))}</button></div>
+    <div class="tot"><div class="big"><p><b>${fmt(s.kcal,0)}</b><span>${esc(t('kcal'))}</span></p><small>${pct} % ${esc(t('ofDay'))}</small></div>
+      <div class="macro" role="img" aria-label="${esc(t('protein'))} ${Math.round(ep/et*100)} %, ${esc(t('carbs'))} ${Math.round(eh/et*100)} %, ${esc(t('fat'))} ${Math.round(eg/et*100)} %"><i style="width:${ep/et*100}%;background:#7FB2F5"></i><i style="width:${eh/et*100}%;background:#1E71E3"></i><i style="width:${eg/et*100}%;background:#F2C27A"></i></div>
+      <div class="leg"><span><i style="background:#7FB2F5"></i>${esc(t('protein'))} ${fmt(s.proteinas)} g</span><span><i style="background:#1E71E3"></i>${esc(t('carbs'))} ${fmt(s.hidratos)} g</span><span><i style="background:#F2C27A"></i>${esc(t('fat'))} ${fmt(s.grasas)} g</span></div>
+    </div>
+    <div class="list">${ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ti"><div class="tp">${ico(p.categoria)}${imgTag(p)}</div><div class="tn" data-detail="${id}"><b>${esc(nm(p))}</b><small>${esc(rac(p.racion))} · ${fmt(p.kcal*st.tray[id],0)} ${esc(t('kcal'))}</small></div><div class="stepper"><button data-dec="${id}" aria-label="−">−</button><b>${st.tray[id]}</b><button data-inc="${id}" aria-label="+">＋</button></div></div>`}).join('')}
+      ${note}</div>
+    <div class="warn"><span>ⓘ</span><span>${esc(t('dshort'))}</span></div>
+    ${rwBanner('inside')}</div>`;
+  if(sheetKind==='tray'){const sc=$('#sbody').scrollTop;$('#sbody').innerHTML=html;$('#sbody').scrollTop=sc}else openSheet('tray',html);
+}
+function rewardsView(){
+  const ic=['descuento-generico','cds-r-icon-travelcash','cds-r-icon-upgrade','cds-r-icon-24h'];
+  openSheet('rewards',`<div class="rwh"><img src="/marca/rewards/logo-blanco.svg" alt="Catalonia Rewards"><h3>${esc(t('rwTitle'))}</h3><p>${esc(t('rwSub'))}</p></div>
+    <div class="rwl">${ic.map((f,i)=>`<div><span><img src="/marca/rewards/${f}.svg" alt=""></span>${esc(t('rw'+(i+1)))}</div>`).join('')}</div>
+    <div class="pad" style="margin-top:16px"><a class="btn" href="${RW_URL(st.lang)}" target="_blank" rel="noopener">${esc(t('rwBtn'))}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><p class="rwn">${esc(t('rwNote'))}</p></div>`);
+}
+function langView(){
+  openSheet('lang',`<h3 class="ltitle">${esc(t('lang'))}</h3><div class="langs">${LANGS.map(([c,f,n])=>`<button data-lang="${c}" class="${c===st.lang?'on':''}" dir="auto"><span class="f">${f}</span>${n}</button>`).join('')}</div>`);
+}
+
+/* ---------- acciones ---------- */
+function save(){store.set('tray',st.tray);store.set('mode',st.mode);store.set('sel',[...st.sel]);store.set('diet',[...st.diet]);store.set('lang',st.lang)}
+function setQty(id,d){
+  const q=Math.max(0,(st.tray[id]||0)+d);if(q)st.tray[id]=q;else delete st.tray[id];save();
+  const el=document.querySelector(`.card[data-id="${id}"]`);if(el){const p=P.find(x=>x.id===id);el.outerHTML=card(p)}
+  renderBar();if(d>0){const b=$('#bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  if(sheetKind==='detail'&&openId===id)$('#cta').innerHTML=ctaHtml(id);
+  if(sheetKind==='tray')trayView();
+}
+const toList=()=>{const top=$('#lista').getBoundingClientRect().top+scrollY-4;scrollTo({top,behavior:'smooth'})};
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);let el;
+  if(el=g('[data-add]')){const id=el.dataset.add;if(st.tray[id])detail(id);else setQty(id,1);return}
+  if(el=g('[data-inc]')){setQty(el.dataset.inc,1);return}
+  if(el=g('[data-dec]')){setQty(el.dataset.dec,-1);return}
+  if(el=g('[data-detail]')){detail(el.dataset.detail);return}
+  if(el=g('[data-open-tray]')){trayView();return}
+  if(el=g('[data-rewards]')){rewardsView();return}
+  if(el=g('[data-reset]')){st.tray={};save();renderGrid();renderBar();closeSheet();return}
+  if(el=g('[data-lang]')){st.lang=el.dataset.lang;save();render();closeSheet();return}
+  if(el=g('.card')){detail(el.dataset.id);return}
+  if(el=g('[data-a]')){const a=el.dataset.a;st.sel.has(a)?st.sel.delete(a):st.sel.add(a);save();renderFilter();renderGrid();return}
+  if(el=g('[data-d]')){const d=el.dataset.d;st.diet.has(d)?st.diet.delete(d):st.diet.add(d);save();renderFilter();renderGrid();return}
+  if(el=g('#seg button')){st.mode=el.dataset.m;save();renderFilter();renderGrid();return}
+  if(el=g('#clear')){st.sel.clear();st.diet.clear();save();renderFilter();renderGrid();return}
+  if(el=g('.chip')){st.cat=el.dataset.c;renderCats();renderGrid();el.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});toList();return}
+  if(g('#go')){toList();return}
+  if(g('#bar')){trayView();return}
+  if(g('#langbtn')){langView();return}
+  if(g('#x')||g('#scrim')){closeSheet();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.classList?.contains('card'))detail(e.target.dataset.id)});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderGrid()});
+// deslizar hacia abajo para cerrar
+(()=>{let y0=null;const sh=$('#sheet');sh.addEventListener('touchstart',e=>{if($('#sbody').scrollTop<=0)y0=e.touches[0].clientY},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d>0)sh.style.transform=`translateY(${d}px)`},{passive:true});
+ sh.addEventListener('touchend',e=>{if(y0==null)return;const d=e.changedTouches[0].clientY-y0;sh.style.transform='';y0=null;if(d>110)closeSheet()})})();
+
+/* ---------- arranque ---------- */
+(()=>{
+  const nav=(navigator.language||'en').slice(0,2).toLowerCase(),map={iw:'he'};
+  const saved=store.get('lang',null),guess=map[nav]||nav;
+  st.lang=saved||(T[guess]?guess:'en');
+  st.mode=store.get('mode','sin');st.sel=new Set(store.get('sel',[]).filter(a=>ALG.includes(a)));
+  st.diet=new Set(store.get('diet',[]).filter(d=>DIETS.includes(d)));st.tray=store.get('tray',{});
+  load();
+})();
+</script>
+</body>
+</html>
