@@ -5,7 +5,7 @@ import { BookOpen, ChefHat, FileUp, Hotel, LayoutDashboard, ListTree, LogOut, Pa
 import { salir } from "@/app/acciones/sesion";
 import { cn } from "@/lib/utils";
 
-const ENLACES = [
+const ENLACES_ADMIN = [
   { href: "/admin", texto: "Resumen", icono: LayoutDashboard, exacto: true },
   { href: "/admin/articulos", texto: "Ingredientes", icono: Package },
   { href: "/admin/platos", texto: "Platos", icono: ChefHat },
@@ -17,14 +17,22 @@ const ENLACES = [
   { href: "/admin/historial", texto: "Historial", icono: History },
 ];
 
-export function NavegacionAdmin({ nombre }: { nombre: string }) {
+// Panel de un hotel: su carta, sus extras y sus productos propios
+const ENLACES_HOTEL = [
+  { href: "/hotel", texto: "Mi carta", icono: LayoutDashboard, exacto: true },
+  { href: "/hotel/extras", texto: "Extras propios", icono: ListTree },
+];
+
+export function NavegacionAdmin({ nombre, hotel }: { nombre: string; hotel?: string }) {
   const ruta = usePathname();
+  const ENLACES = hotel ? ENLACES_HOTEL : ENLACES_ADMIN;
+  const inicio = hotel ? "/hotel" : "/admin";
   const activo = (h: string, exacto?: boolean) => (exacto ? ruta === h : ruta.startsWith(h));
   return (
     <>
       {/* Escritorio: barra lateral */}
       <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r bg-card px-3 py-5 lg:flex">
-        <Link href="/admin" className="mb-6 px-2">
+        <Link href={inicio} className="mb-6 px-2">
           <span className="block text-[13px] font-light tracking-[0.32em]">CATALONIA</span>
           <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Alérgenos</span>
         </Link>
@@ -36,7 +44,7 @@ export function NavegacionAdmin({ nombre }: { nombre: string }) {
           ))}
         </nav>
         <div className="border-t px-2 pt-3 text-xs text-muted-foreground">
-          <p className="mb-2 truncate">{nombre} · Administración</p>
+          <p className="mb-2 truncate">{nombre} · {hotel ?? "Administración"}</p>
           <form action={salir}><button className="flex items-center gap-1.5 hover:text-foreground"><LogOut className="size-3.5" /> Salir</button></form>
         </div>
       </aside>

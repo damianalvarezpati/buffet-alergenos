@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 // Sin cacheComponents: todo el panel es dinámico (lee la base de datos en cada visita).
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Fotos ya reducidas en el navegador y tandas de filas de Excel (Vercel admite hasta 4,5 MB)
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   turbopack: {
     rules: {

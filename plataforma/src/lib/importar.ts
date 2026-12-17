@@ -53,7 +53,7 @@ const ALG_SINONIMOS: Record<Alergeno, string[]> = {
   moluscos: ["moluscos", "molluscs", "weichtiere"],
 };
 const NUT_SINONIMOS: Record<Nutriente, string[]> = {
-  kcal: ["kcal", "energia", "calorias", "energia kcal"], proteinas: ["proteinas", "proteina", "eiweiss", "protein"],
+  kcal: ["kcal", "energia", "calorias", "energia kcal", "energie", "energie kcal", "brennwert", "kalorien", "energy", "energy kcal"], proteinas: ["proteinas", "proteina", "eiweiss", "protein"],
   hidratos: ["hidratos", "hidratos de carbono", "carbohidratos", "kohlenhydrate"],
   azucares: ["azucares", "azucar", "zucker", "sugars", "davon zucker"],
   grasas: ["grasas", "grasa", "fett", "fat"], saturadas: ["saturadas", "grasas saturadas", "gesattigte fettsauren", "saturates"],
@@ -75,7 +75,6 @@ export const CAMPOS: CampoImportable[] = [
   { clave: "categoria", etiqueta: "Categoría (clave)", grupo: "Datos", sinonimos: ["categoria", "category", "familia"] },
   { clave: "fotoUrl", etiqueta: "Foto (enlace)", grupo: "Datos", sinonimos: ["foto", "foto url", "imagen", "image", "bild"] },
   { clave: "fichaUrl", etiqueta: "Ficha técnica (enlace)", grupo: "Datos", sinonimos: ["ficha", "ficha tecnica", "enlace", "url", "link"] },
-  { clave: "verificado", etiqueta: "Verificado (SI/NO)", grupo: "Datos", sinonimos: ["verificado"] },
   { clave: "activo", etiqueta: "Activo (SI/NO)", grupo: "Datos", sinonimos: ["activo"] },
   ...ALERGENOS.map((a) => ({ clave: `alg:${a}`, etiqueta: a, grupo: "Alérgenos" as const, sinonimos: ALG_SINONIMOS[a] })),
   { clave: "carneOPescado", etiqueta: "Carne o pescado (SI/NO)", grupo: "Dietas", sinonimos: ["carne o pescado", "carne_o_pescado"] },
@@ -190,7 +189,7 @@ export function filaAArticulo(fila: Fila, mapeo: Record<string, string>, numFila
       if (/ml|l\b/i.test(String(v))) a.unidad = "ml";
     } else if (campo === "vidaUtilDias") {
       const n = numero(v); a.vidaUtilDias = n === null ? null : Math.round(n);
-    } else if (["carneOPescado", "cerdo", "otroOrigenAnimal", "verificado", "activo"].includes(campo)) {
+    } else if (["carneOPescado", "cerdo", "otroOrigenAnimal", "activo"].includes(campo)) {
       const b = siNo(v);
       if (b !== null) (a as Record<string, unknown>)[campo] = b;
     } else if (campo === "categoria") {
@@ -240,6 +239,10 @@ export async function importarArticulos(filas: Fila[], mapeo: Record<string, str
     const { articulo, avisos } = filaAArticulo(fila, mapeo, numFila, cats);
     r.avisos.push(...avisos);
     if (!articulo.nombre) { r.saltados++; return; }
+    // Lo importado nunca entra verificado: lo confirma cocina con la ficha del proveedor
+    articulo.verificado = false;
+    articulo.verificadoPor = null;
+    articulo.verificadoEn = null;
     articulo.nutricionPor = articulo.nutricionPor ?? op.nutricionPor;
     if (op.proveedor && !articulo.proveedor) articulo.proveedor = op.proveedor;
     articulo.hotelId = hotelId;

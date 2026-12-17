@@ -10,16 +10,18 @@ import { FormularioArticulo } from "@/components/formulario-articulo";
 import { ARTICULO_VACIO } from "@/lib/vacios";
 import { fechaHora } from "@/lib/formato";
 
-export default async function FichaArticulo({ params }: { params: Promise<{ id: string }> }) {
+export default async function FichaArticulo({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ hotel?: string }> }) {
   const u = await exigirAdmin();
   const { id } = await params;
+  // «Nuevo» desde la ficha de un hotel: se crea como propio de ese hotel
+  const hotelId = Number((await searchParams).hotel) || null;
   const cats = (await db.select().from(categorias).orderBy(asc(categorias.orden))).map((c) => ({ id: c.id, nombre: c.nombres.es ?? c.clave, icono: c.icono }));
 
   if (id === "nuevo") {
     return (
       <>
-        <Cabecera titulo="Nuevo ingrediente" />
-        <FormularioArticulo id={null} inicial={ARTICULO_VACIO} categorias={cats} puedeVerificar={u.puedeVerificar} volver="/admin/articulos" />
+        <Cabecera titulo={hotelId ? "Nuevo ingrediente propio del hotel" : "Nuevo ingrediente"} />
+        <FormularioArticulo id={null} hotelId={hotelId} inicial={ARTICULO_VACIO} categorias={cats} puedeVerificar={u.puedeVerificar} volver="/admin/articulos" />
       </>
     );
   }

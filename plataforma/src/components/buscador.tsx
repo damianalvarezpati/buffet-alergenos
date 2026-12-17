@@ -1,6 +1,6 @@
 "use client";
 // Buscador del catálogo: escribe y elige un artículo o plato.
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Search } from "lucide-react";
 import { buscarCatalogo, type ResultadoBusqueda } from "@/app/acciones/comunes";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,16 @@ export function BuscadorCatalogo({ tipos = ["articulo", "plato"], hotelId, onEle
   const [res, setRes] = useState<ResultadoBusqueda[]>([]);
   const [abierto, setAbierto] = useState(false);
   const [buscando, empezar] = useTransition();
+  const caja = useRef<HTMLDivElement>(null);
+  const entrada = useRef<HTMLInputElement>(null);
+
+  // Se cierra al pulsar fuera de la caja
+  useEffect(() => {
+    if (!abierto) return;
+    const fuera = (e: MouseEvent) => { if (!caja.current?.contains(e.target as Node)) setAbierto(false); };
+    document.addEventListener("mousedown", fuera);
+    return () => document.removeEventListener("mousedown", fuera);
+  }, [abierto]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -23,11 +33,11 @@ export function BuscadorCatalogo({ tipos = ["articulo", "plato"], hotelId, onEle
   }, [q, abierto]);
 
   return (
-    <div className="relative">
+    <div className="relative" ref={caja}>
       <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
       <Input
-        value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setAbierto(true)}
-        onBlur={() => setTimeout(() => setAbierto(false), 180)}
+        ref={entrada} value={q} onChange={(e) => { setQ(e.target.value); setAbierto(true); }} onFocus={() => setAbierto(true)}
+        onKeyDown={(e) => { if (e.key === "Escape") { setAbierto(false); entrada.current?.blur(); } }}
         placeholder={placeholder ?? "Buscar por nombre, marca, EAN o código…"} className="pl-9"
       />
       {abierto && (
@@ -40,11 +50,10 @@ export function BuscadorCatalogo({ tipos = ["articulo", "plato"], hotelId, onEle
               <button
                 type="button" key={`${r.tipo}-${r.id}`} disabled={ya}
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => { onElegir(r); setQ(""); }}
+                onClick={() => { onElegir(r); setQ(""); setAbierto(false); entrada.current?.blur(); }}
                 className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent disabled:opacity-40"
               >
                 <span className="size-9 shrink-0 overflow-hidden rounded-md bg-muted">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   {r.fotoUrl && <img src={r.fotoUrl} alt="" className="size-full object-cover" />}
                 </span>
                 <span className="min-w-0 flex-1">

@@ -78,7 +78,7 @@ export default async function PaginaArticulos({ searchParams }: { searchParams: 
               <TableRow key={a.id} className={a.activo ? "" : "opacity-50"}>
                 <TableCell>
                   <span className="block size-10 overflow-hidden rounded-md bg-muted">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    { }
                     {a.fotoUrl && <img src={a.fotoUrl} alt="" className="size-full object-cover" loading="lazy" />}
                   </span>
                 </TableCell>
