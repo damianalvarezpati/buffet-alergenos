@@ -4,7 +4,7 @@
 import "server-only";
 import { and, asc, eq, inArray, isNull, or } from "drizzle-orm";
 import {
-  db, articulos, categorias, hotelMenus, hotelOcultos, hoteles, menuItems, menus, platoIngredientes, platos,
+  db, articulos, cartas, categorias, hotelMenus, hotelOcultos, hoteles, menuItems, menus, platoIngredientes, platos,
 } from "@/db";
 import { ALERGENOS, IDIOMAS, NUTRIENTES, type MapaAlergenos, type Nutricion, type Textos } from "./constantes";
 import { calcularPlato, nutricionDe, type ArticuloCalculo } from "./calculo";
@@ -55,12 +55,16 @@ export interface LineaCarta {
   fotoUrl: string | null;
 }
 
-/** Todas las líneas de la carta de un hotel, incluidas las ocultas (marcadas). */
-export async function lineasCarta(hotelId: number): Promise<LineaCarta[]> {
-  // Menús del hotel: los asignados + su menú de extras propio
+/**
+ * Todas las líneas de la carta de un hotel, incluidas las ocultas (marcadas).
+ * Con `soloMenus`, solo las de esos menús (para una carta adicional con su propio QR).
+ */
+export async function lineasCarta(hotelId: number, soloMenus?: number[]): Promise<LineaCarta[]> {
+  // Menús del hotel: los asignados + sus menús propios
   const asignados = await db.select({ menuId: hotelMenus.menuId, orden: hotelMenus.orden }).from(hotelMenus).where(eq(hotelMenus.hotelId, hotelId));
-  const propios = await db.select({ id: menus.id }).from(menus).where(eq(menus.hotelId, hotelId));
-  const menuIds = [...asignados.sort((a, b) => a.orden - b.orden).map((a) => a.menuId), ...propios.map((p) => p.id)];
+  const propios = await db.select({ id: menus.id }).from(menus).where(eq(menus.hotelId, hotelId)).orderBy(menus.id);
+  let menuIds = [...asignados.sort((a, b) => a.orden - b.orden).map((a) => a.menuId), ...propios.map((p) => p.id)];
+  if (soloMenus) menuIds = soloMenus.filter((m) => menuIds.includes(m));
   if (!menuIds.length) return [];
 
   const listaMenus = await db.select().from(menus).where(inArray(menus.id, menuIds));
@@ -124,10 +128,17 @@ function mezclar(propio: Textos, base: Textos, nombreInterno?: string): Textos {
   return r;
 }
 
-/** Hoteles de los que se puede pedir la carta pública. */
+/**
+ * Carta pública por su dirección: la principal del hotel (/h/<hotel>) o una carta
+ * adicional (/h/<carta>, con solo algunos menús).
+ */
 export async function hotelPorSlug(slug: string) {
   const [h] = await db.select().from(hoteles).where(and(eq(hoteles.slug, slug), eq(hoteles.activo, true))).limit(1);
-  return h ?? null;
+  if (h) return { ...h, slugCarta: h.slug, nombreCarta: null as string | null, soloMenus: undefined as number[] | undefined };
+  const [c] = await db.select({ c: cartas, h: hoteles }).from(cartas).innerJoin(hoteles, eq(hoteles.id, cartas.hotelId))
+    .where(and(eq(cartas.slug, slug), eq(cartas.activo, true), eq(hoteles.activo, true))).limit(1);
+  if (!c) return null;
+  return { ...c.h, slugCarta: c.c.slug, nombreCarta: c.c.nombre, soloMenus: c.c.menuIds, actualizado: new Date(Math.max(c.h.actualizado.getTime(), c.c.actualizado.getTime())) };
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -136,7 +147,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 export async function cartaPublica(slug: string) {
   const hotel = await hotelPorSlug(slug);
   if (!hotel) return null;
-  const lineas = (await lineasCarta(hotel.id)).filter((l) => !l.oculto);
+  const lineas = (await lineasCarta(hotel.id, hotel.soloMenus)).filter((l) => !l.oculto);
   const cats = await db.select().from(categorias).orderBy(asc(categorias.orden), asc(categorias.id));
   const clave = new Map(cats.map((c) => [c.id, c.clave]));
 

@@ -37,6 +37,8 @@ export const hoteles = pgTable("hoteles", {
   textos: jsonb("textos").$type<{ titulo?: Textos; subtitulo?: Textos }>().notNull().default({}),
   activo: boolean("activo").notNull().default(true),
   notas: text("notas"),
+  /** Tope de personas con acceso que puede tener el hotel (lo decide el administrador). */
+  maxUsuarios: integer("max_usuarios").notNull().default(3),
   ...marcas,
 });
 
@@ -75,6 +77,8 @@ export const articulos = pgTable("articulos", {
   /** Cualquier otro dato que venga de una importación y no tenga columna propia. */
   extra: jsonb("extra").$type<Record<string, string>>().notNull().default({}),
   hotelId: integer("hotel_id").references(() => hoteles.id, { onDelete: "cascade" }),
+  /** Si lo creó un hotel y la central se lo quedó: de qué hotel vino. */
+  origenHotelId: integer("origen_hotel_id").references(() => hoteles.id, { onDelete: "set null" }),
   ...marcas,
 }, (t) => [index("articulos_ean").on(t.ean), index("articulos_codigo").on(t.codigo), index("articulos_hotel").on(t.hotelId)]);
 
@@ -89,6 +93,7 @@ export const platos = pgTable("platos", {
   notas: text("notas"),
   activo: boolean("activo").notNull().default(true),
   hotelId: integer("hotel_id").references(() => hoteles.id, { onDelete: "cascade" }),
+  origenHotelId: integer("origen_hotel_id").references(() => hoteles.id, { onDelete: "set null" }),
   ...marcas,
 });
 
@@ -151,6 +156,10 @@ export const usuarios = pgTable("usuarios", {
   hotelId: integer("hotel_id").references(() => hoteles.id, { onDelete: "cascade" }),
   /** Solo quien tenga este permiso puede marcar algo como verificado. */
   puedeVerificar: boolean("puede_verificar").notNull().default(false),
+  /** Papel dentro del hotel: responsable (crea, edita y verifica lo propio), cocina (oculta y muestra), consulta (solo mira). */
+  perfil: text("perfil").$type<"responsable" | "cocina" | "consulta">().notNull().default("cocina"),
+  /** El administrador puede dejar que esta persona dé acceso a otras de su hotel (hasta el tope del hotel). */
+  puedeInvitar: boolean("puede_invitar").notNull().default(false),
   activo: boolean("activo").notNull().default(true),
   ultimoAcceso: timestamp("ultimo_acceso", { withTimezone: true }),
   ...marcas,
@@ -169,3 +178,22 @@ export const cambios = pgTable("cambios", {
   resumen: text("resumen").notNull(),
   detalle: jsonb("detalle"),
 }, (t) => [index("cambios_cuando").on(t.cuando), index("cambios_entidad").on(t.entidad, t.entidadId)]);
+
+/** Elementos de la central que un hotel concreto puede editar (lo marca el administrador). */
+export const permisosEdicion = pgTable("permisos_edicion", {
+  hotelId: integer("hotel_id").notNull().references(() => hoteles.id, { onDelete: "cascade" }),
+  tipo: text("tipo").$type<"articulo" | "plato">().notNull(),
+  elementoId: integer("elemento_id").notNull(),
+}, (t) => [primaryKey({ columns: [t.hotelId, t.tipo, t.elementoId] })]);
+
+/** Cartas adicionales de un hotel (otro QR con solo algunos de sus menús). La principal es /h/<slug del hotel>. */
+export const cartas = pgTable("cartas", {
+  id: serial("id").primaryKey(),
+  hotelId: integer("hotel_id").notNull().references(() => hoteles.id, { onDelete: "cascade" }),
+  slug: text("slug").notNull().unique(),
+  nombre: text("nombre").notNull(),
+  /** Menús que salen en esta carta (de los del hotel). */
+  menuIds: jsonb("menu_ids").$type<number[]>().notNull().default([]),
+  activo: boolean("activo").notNull().default(true),
+  ...marcas,
+});

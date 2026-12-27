@@ -1,10 +1,12 @@
 "use server";
 // Menús (paquetes): datos, líneas y hoteles a los que se asignan.
 import { revalidatePath } from "next/cache";
-import { and, eq, inArray, isNull, notInArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { db, articulos, hotelMenus, hoteles, menuItems, menus, platos } from "@/db";
 import { usuarioActual, type Usuario } from "@/lib/sesion";
+import { puede } from "@/lib/roles";
+import { idsArticulosVisibles, idsPlatosVisibles } from "@/lib/visibilidad";
 import { apuntar } from "@/lib/historial";
 
 const linea = z.object({
@@ -20,22 +22,26 @@ const esquema = z.object({ nombre: z.string().trim().min(1, "El menú necesita u
 export type DatosMenu = z.input<typeof esquema>;
 export type LineaMenu = z.input<typeof linea>;
 
-/** ¿Puede este usuario editar este menú? Admin: todos. Hotel: solo su menú de extras. */
+/** ¿Puede este usuario editar este menú? Admin: todos. Hotel (Responsable): solo sus menús propios. */
 async function permiso(u: Usuario | null, menuId: number) {
   if (!u) return null;
   const [m] = await db.select().from(menus).where(eq(menus.id, menuId)).limit(1);
   if (!m) return null;
-  if (u.rol === "admin" || (m.hotelId !== null && m.hotelId === u.hotelId)) return m;
+  if (u.rol === "admin" || (m.hotelId !== null && m.hotelId === u.hotelId && puede(u, "crear"))) return m;
   return null;
 }
 
-export async function crearMenu(nombre: string): Promise<{ ok: true; id: number } | { ok: false; error: string }> {
+/** Nuevo menú: de la central (administrador) o propio de un hotel (Responsable, o el administrador para ese hotel). */
+export async function crearMenu(nombre: string, hotelId: number | null = null): Promise<{ ok: true; id: number } | { ok: false; error: string }> {
   const u = await usuarioActual();
-  if (u?.rol !== "admin") return { ok: false, error: "No tienes permiso." };
+  if (!u || !puede(u, "crear")) return { ok: false, error: "No tienes permiso." };
+  const destino = u.rol === "admin" ? hotelId : u.hotelId;
+  if (u.rol !== "admin" && destino === null) return { ok: false, error: "No tienes permiso." };
   if (!nombre.trim()) return { ok: false, error: "Escribe un nombre." };
-  const [m] = await db.insert(menus).values({ nombre: nombre.trim() }).returning({ id: menus.id });
-  await apuntar(u, { entidad: "menu", entidadId: m.id, accion: "crear", resumen: `Nuevo menú «${nombre.trim()}»` });
+  const [m] = await db.insert(menus).values({ nombre: nombre.trim(), hotelId: destino }).returning({ id: menus.id });
+  await apuntar(u, { entidad: "menu", entidadId: m.id, accion: "crear", resumen: `Nuevo menú «${nombre.trim()}»`, hotelId: destino });
   revalidatePath("/admin/menus");
+  revalidatePath("/hotel", "layout");
   return { ok: true, id: m.id };
 }
 
@@ -61,13 +67,18 @@ export async function guardarMenu(id: number, datos: DatosMenu): Promise<{ ok: t
   if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Datos no válidos" };
   const { lineas, ...d } = p.data;
 
-  // Un hotel solo puede poner en sus extras cosas del catálogo central o suyas
+  // En un menú de hotel solo puede ir lo que ese hotel ve (lo suyo y lo que le da la central).
+  // En un menú de la central, nada propio de un hotel (antes hay que pasarlo a la central).
+  const aIds = [...new Set(lineas.map((l) => l.articuloId).filter((x): x is number => x !== null))];
+  const pIds = [...new Set(lineas.map((l) => l.platoId).filter((x): x is number => x !== null))];
   if (menu.hotelId !== null) {
-    const aIds = lineas.map((l) => l.articuloId).filter((x): x is number => x !== null);
-    const pIds = lineas.map((l) => l.platoId).filter((x): x is number => x !== null);
-    const ajenosA = aIds.length ? await db.select({ id: articulos.id }).from(articulos).where(and(inArray(articulos.id, aIds), notInArray(articulos.hotelId, [menu.hotelId]))) : [];
-    const ajenosP = pIds.length ? await db.select({ id: platos.id }).from(platos).where(and(inArray(platos.id, pIds), notInArray(platos.hotelId, [menu.hotelId]))) : [];
-    if (ajenosA.length || ajenosP.length) return { ok: false, error: "Hay productos que son de otro hotel." };
+    const okA = await idsArticulosVisibles(u!, aIds, menu.hotelId);
+    const okP = await idsPlatosVisibles(u!, pIds, menu.hotelId);
+    if (aIds.some((i) => !okA.has(i)) || pIds.some((i) => !okP.has(i))) return { ok: false, error: "Hay productos que no tienes disponibles." };
+  } else {
+    const propiosA = aIds.length ? await db.select({ id: articulos.id }).from(articulos).where(and(inArray(articulos.id, aIds), isNotNull(articulos.hotelId))) : [];
+    const propiosP = pIds.length ? await db.select({ id: platos.id }).from(platos).where(and(inArray(platos.id, pIds), isNotNull(platos.hotelId))) : [];
+    if (propiosA.length || propiosP.length) return { ok: false, error: "Hay productos propios de un hotel. Pásalos antes a la central." };
   }
 
   await db.update(menus).set({ ...d, actualizado: new Date() }).where(eq(menus.id, id));
@@ -88,14 +99,17 @@ export async function guardarMenu(id: number, datos: DatosMenu): Promise<{ ok: t
   }
   await apuntar(u!, { entidad: "menu", entidadId: id, accion: "editar", resumen: `Editado el menú «${d.nombre}» (${lineas.length} productos${quitar.length ? `, ${quitar.length} quitados` : ""})`, hotelId: menu.hotelId });
   revalidatePath(`/admin/menus/${id}`);
+  revalidatePath("/hotel", "layout");
   return { ok: true };
 }
 
 export async function borrarMenu(id: number): Promise<{ ok: boolean; error?: string }> {
   const u = await usuarioActual();
-  if (u?.rol !== "admin") return { ok: false, error: "No tienes permiso." };
-  const [m] = await db.select().from(menus).where(eq(menus.id, id)).limit(1);
-  if (!m) return { ok: false, error: "Ese menú ya no existe." };
+  const m = await permiso(u, id);
+  if (!u || !m) return { ok: false, error: "No tienes permiso." };
+  // El menú de extras de un hotel no se borra (es donde van sus productos propios)
+  const [primero] = m.hotelId !== null ? await db.select({ id: menus.id }).from(menus).where(eq(menus.hotelId, m.hotelId)).orderBy(menus.id).limit(1) : [];
+  if (primero?.id === id) return { ok: false, error: "Este es el menú principal del hotel y no se puede borrar." };
   const asignado = await db.select({ h: hotelMenus.hotelId }).from(hotelMenus).where(eq(hotelMenus.menuId, id));
   if (asignado.length) return { ok: false, error: `Está asignado a ${asignado.length} hotel(es). Quítalo de ellos primero.` };
   await db.delete(menus).where(eq(menus.id, id));

@@ -4,7 +4,7 @@ import { asc, eq, isNull, sql } from "drizzle-orm";
 import { ExternalLink } from "lucide-react";
 import { db, articulos, categorias, hotelMenus, hoteles, platos, usuarios } from "@/db";
 import { lineasCarta } from "@/lib/carta";
-import { menuExtras } from "@/app/acciones/hoteles";
+import { menuExtras } from "@/lib/hotel-datos";
 import { Tarjeta } from "./cabecera";
 import { CartaDelHotel, DatosHotelFormulario, MenusDelHotel, UsuariosDelHotel } from "./panel-hotel";
 import { Button } from "@/components/ui/button";

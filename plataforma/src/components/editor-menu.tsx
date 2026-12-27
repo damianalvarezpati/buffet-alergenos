@@ -38,7 +38,7 @@ export function EditorMenu({ menuId, nombre: n0, descripcion: d0, lineas: l0, ca
   const mover = (i: number, d: -1 | 1) => setLineas((ls) => { const c = [...ls]; const j = i + d; if (j < 0 || j >= c.length) return ls; [c[i], c[j]] = [c[j], c[i]]; setTocado(true); return c; });
 
   async function anadir(tipo: "articulo" | "plato", id: number) {
-    const [b] = await datosBaseLineas([{ tipo, id }]);
+    const [b] = await datosBaseLineas([{ tipo, id }], hotelId);
     if (!b) return;
     // Ración propuesta: por unidad si se sabe el peso; si no, 1 ud o 100 g según la base de los valores
     const g = b.calculo?.gramaje;

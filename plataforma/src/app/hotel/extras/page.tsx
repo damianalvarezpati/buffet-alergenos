@@ -2,7 +2,7 @@
 import { asc } from "drizzle-orm";
 import { db, categorias } from "@/db";
 import { exigirHotel } from "@/lib/sesion";
-import { menuExtras } from "@/app/acciones/hoteles";
+import { menuExtras } from "@/lib/hotel-datos";
 import { lineasParaEditor } from "@/app/acciones/menus-datos";
 import { Cabecera } from "@/components/cabecera";
 import { EditorMenu } from "@/components/editor-menu";

@@ -7,9 +7,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const hotel = await hotelPorSlug(slug);
   if (!hotel) return new Response("Hotel no encontrado", { status: 404 });
   const base = process.env.URL_PUBLICA ?? new URL(req.url).origin;
-  const destino = `${base}/h/${hotel.slug}`;
+  const destino = `${base}/h/${hotel.slugCarta}`;
   const formato = new URL(req.url).searchParams.get("formato") === "svg" ? "svg" : "png";
-  const nombreArchivo = `qr-${hotel.slug}.${formato}`;
+  const nombreArchivo = `qr-${hotel.slugCarta}.${formato}`;
   const opciones = { errorCorrectionLevel: "M" as const, margin: 2, color: { dark: "#1F2022", light: "#FFFFFF" } };
   if (formato === "svg") {
     const svg = await QRCode.toString(destino, { ...opciones, type: "svg" });

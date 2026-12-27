@@ -5,6 +5,8 @@ import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db, articulos, menuItems, menus, platoIngredientes, platos } from "@/db";
 import { usuarioActual } from "@/lib/sesion";
+import { puede } from "@/lib/roles";
+import { idsArticulosVisibles, puedeEditar } from "@/lib/visibilidad";
 import { apuntar } from "@/lib/historial";
 import { aCalculo } from "@/lib/carta";
 import type { ArticuloCalculo } from "@/lib/calculo";
@@ -23,26 +25,29 @@ export type DatosPlato = z.input<typeof esquema>;
 export interface ArticuloEnPlato extends ArticuloCalculo { id: number; nombre: string; detalle: string }
 
 /** Datos de cálculo de unos artículos (para añadirlos a un plato y ver el resultado al momento). */
-export async function articulosParaPlato(ids: number[]): Promise<ArticuloEnPlato[]> {
+export async function articulosParaPlato(ids: number[], hotelId: number | null = null): Promise<ArticuloEnPlato[]> {
   const u = await usuarioActual();
   if (!u || !ids.length) return [];
-  const filas = await db.select().from(articulos).where(inArray(articulos.id, ids));
+  const permitidos = await idsArticulosVisibles(u, ids, u.rol === "admin" ? hotelId : u.hotelId);
+  const filas = await db.select().from(articulos).where(inArray(articulos.id, [...permitidos, -1]));
   return filas
-    .filter((a) => u.rol === "admin" || a.hotelId === null || a.hotelId === u.hotelId)
     .map((a) => ({ ...aCalculo(a), id: a.id, nombre: a.nombre, detalle: [a.marca, a.gramaje ? `${a.gramaje} ${a.unidad}/ud` : null].filter(Boolean).join(" · ") }));
 }
 
 export async function guardarPlato(id: number | null, datos: DatosPlato, hotelId: number | null = null): Promise<{ ok: true; id: number } | { ok: false; error: string }> {
   const u = await usuarioActual();
   if (!u) return { ok: false, error: "La sesión ha caducado." };
+  if (!puede(u, "crear")) return { ok: false, error: "Tu usuario no puede crear ni editar platos." };
   const p = esquema.safeParse(datos);
   if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Datos no válidos" };
   const { ingredientes, ...d } = p.data;
 
-  // Un hotel solo puede usar ingredientes del catálogo central o suyos
-  if (u.rol !== "admin" && ingredientes.length) {
-    const arts = await db.select({ h: articulos.hotelId }).from(articulos).where(inArray(articulos.id, ingredientes.map((i) => i.articuloId)));
-    if (arts.some((a) => a.h !== null && a.h !== u.hotelId)) return { ok: false, error: "Hay un ingrediente que no es de tu hotel." };
+  // Un hotel solo puede usar ingredientes que ve (los suyos y los que le da la central)
+  const hotelDelPlato = u.rol === "admin" ? hotelId : u.hotelId;
+  if (ingredientes.length && (u.rol !== "admin" || hotelDelPlato !== null)) {
+    const ids = [...new Set(ingredientes.map((i) => i.articuloId))];
+    const ok = await idsArticulosVisibles(u, ids, hotelDelPlato);
+    if (ids.some((i) => !ok.has(i))) return { ok: false, error: "Hay un ingrediente que no tienes disponible." };
   }
 
   let platoId = id;
@@ -54,7 +59,7 @@ export async function guardarPlato(id: number | null, datos: DatosPlato, hotelId
   } else {
     const [antes] = await db.select().from(platos).where(eq(platos.id, id)).limit(1);
     if (!antes) return { ok: false, error: "Ese plato ya no existe." };
-    if (u.rol !== "admin" && antes.hotelId !== u.hotelId) return { ok: false, error: "No tienes permiso para editar este plato." };
+    if (!(await puedeEditar(u, "plato", antes))) return { ok: false, error: "Este plato lo gestiona la central. Puedes ocultarlo en tu carta o crear uno propio." };
     await db.update(platos).set({ ...d, actualizado: new Date() }).where(eq(platos.id, id));
     await apuntar(u, { entidad: "plato", entidadId: id, accion: "editar", resumen: `Editado el plato «${d.nombre}» (${ingredientes.length} ingredientes)`, hotelId: antes.hotelId });
   }
@@ -67,6 +72,7 @@ export async function guardarPlato(id: number | null, datos: DatosPlato, hotelId
   const usados = await db.select({ m: menuItems.menuId }).from(menuItems).where(eq(menuItems.platoId, platoId!));
   if (usados.length) await db.update(menus).set({ actualizado: new Date() }).where(inArray(menus.id, usados.map((x) => x.m)));
   revalidatePath("/admin/platos");
+  revalidatePath("/hotel", "layout");
   return { ok: true, id: platoId! };
 }
 
@@ -74,7 +80,7 @@ export async function borrarPlato(id: number): Promise<{ ok: boolean; error?: st
   const u = await usuarioActual();
   const [p] = await db.select().from(platos).where(eq(platos.id, id)).limit(1);
   if (!u || !p) return { ok: false, error: "Ese plato ya no existe." };
-  if (u.rol !== "admin" && p.hotelId !== u.hotelId) return { ok: false, error: "No tienes permiso." };
+  if (u.rol !== "admin" && (!puede(u, "crear") || p.hotelId !== u.hotelId)) return { ok: false, error: "No tienes permiso para borrar este plato." };
   const usos = await db.select({ id: menuItems.id }).from(menuItems).where(eq(menuItems.platoId, id)).limit(1);
   if (usos.length) return { ok: false, error: "Está en algún menú. Quítalo de ahí primero, o desactívalo." };
   await db.delete(platos).where(eq(platos.id, id));
