@@ -1,4 +1,5 @@
 // Ficha de un ingrediente del catálogo central (o «nuevo»).
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
@@ -36,6 +37,11 @@ export default async function FichaArticulo({ params, searchParams }: { params: 
   return (
     <>
       <Cabecera titulo={a.nombre} subtitulo={<>Última modificación: {fechaHora(actualizado)}{verificadoEn ? ` · verificado el ${fechaHora(verificadoEn)}` : ""}</>} />
+      {(extra.aviso || extra.aviso_nutricion) && (
+        <p role="alert" className="mb-4 rounded-lg border border-aviso/30 bg-aviso-suave px-4 py-3 text-sm">
+          ⚠️ {[extra.aviso, extra.aviso_nutricion].filter(Boolean).join(" ")}
+        </p>
+      )}
       <FormularioArticulo
         id={n} inicial={{ ...datos, nombres: datos.nombres as Record<string, string>, descripciones: datos.descripciones as Record<string, string> }}
         categorias={cats} puedeVerificar={u.puedeVerificar} verificadoPor={verificadoPor} volver="/admin/articulos"
@@ -49,7 +55,7 @@ export default async function FichaArticulo({ params, searchParams }: { params: 
             {Object.keys(extra).length > 0 && (
               <div className="mt-4 border-t pt-3">
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Otros datos importados</p>
-                <dl className="grid grid-cols-[auto_1fr] gap-x-3 text-xs">{Object.entries(extra).map(([k, v]) => <><dt className="text-muted-foreground">{k}</dt><dd>{v}</dd></>)}</dl>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 text-xs">{Object.entries(extra).map(([k, v]) => <Fragment key={k}><dt className="text-muted-foreground">{k}</dt><dd>{v}</dd></Fragment>)}</dl>
               </div>
             )}
           </Tarjeta>

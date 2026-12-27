@@ -12,6 +12,7 @@
     "db:generar": "drizzle-kit generate",
     "db:migrar": "drizzle-kit migrate",
     "cargar:berlin": "tsx --conditions=react-server scripts/cargar-berlin.ts",
+    "cargar:transgourmet": "tsx --conditions=react-server scripts/cargar-transgourmet.ts",
     "prueba:crear": "tsx --conditions=react-server scripts/usuario-prueba.ts",
     "prueba:borrar": "tsx --conditions=react-server scripts/usuario-prueba.ts borrar"
   },

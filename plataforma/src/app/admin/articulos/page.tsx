@@ -1,7 +1,7 @@
 // Lista de ingredientes (artículos comprados) del catálogo central, con buscador y filtros.
 import Link from "next/link";
 import { and, asc, count, eq, ilike, isNull, or, sql, type SQL } from "drizzle-orm";
-import { CheckCircle2, CircleDashed } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleDashed } from "lucide-react";
 import { db, articulos, menus } from "@/db";
 import { Cabecera } from "@/components/cabecera";
 import { CirculosAlergenos } from "@/components/alergenos";
@@ -28,6 +28,8 @@ export default async function PaginaArticulos({ searchParams }: { searchParams: 
   if (p.menu) filtros.push(sql`exists (select 1 from menu_items mi where mi.articulo_id = "articulos"."id" and mi.menu_id = ${Number(p.menu)})`);
   if (p.plato) filtros.push(sql`exists (select 1 from plato_ingredientes pi where pi.articulo_id = "articulos"."id" and pi.plato_id = ${Number(p.plato)})`);
   if (p.proveedor) filtros.push(eq(articulos.proveedor, p.proveedor));
+  if (p.familia) filtros.push(sql`${articulos.extra} ->> 'familia' = ${p.familia}`);
+  if (p.aviso === "si") filtros.push(sql`${articulos.extra} ? 'aviso'`);
   const donde = and(...filtros);
 
   const [{ total }] = await db.select({ total: count() }).from(articulos).where(donde);
@@ -38,6 +40,9 @@ export default async function PaginaArticulos({ searchParams }: { searchParams: 
   }).from(articulos).where(donde).orderBy(asc(articulos.nombre)).limit(POR_PAGINA).offset((pagina - 1) * POR_PAGINA);
 
   const listaMenus = await db.select({ id: menus.id, nombre: menus.nombre }).from(menus).where(isNull(menus.hotelId)).orderBy(menus.nombre);
+  // Familias que vienen de las importaciones de proveedores (p. ej. Transgourmet)
+  const familias = (await db.selectDistinct({ f: sql<string>`${articulos.extra} ->> 'familia'` }).from(articulos)
+    .where(and(isNull(articulos.hotelId), sql`${articulos.extra} ? 'familia'`))).map((x) => x.f).sort((a, b) => a.localeCompare(b, "es"));
   const proveedores = (await db.selectDistinct({ p: articulos.proveedor }).from(articulos).where(isNull(articulos.hotelId)).orderBy(articulos.proveedor)).map((x) => x.p).filter(Boolean) as string[];
 
   return (
@@ -54,6 +59,8 @@ export default async function PaginaArticulos({ searchParams }: { searchParams: 
           { nombre: "contiene", etiqueta: "Contiene", opciones: ALERGENOS.map((a) => ({ valor: a, texto: NOMBRE_ALERGENO[a] })) },
           { nombre: "sin", etiqueta: "Sin", opciones: ALERGENOS.map((a) => ({ valor: a, texto: NOMBRE_ALERGENO[a] })) },
           { nombre: "verificado", etiqueta: "Verificación", opciones: [{ valor: "si", texto: "Verificados" }, { valor: "no", texto: "Sin verificar" }] },
+          ...(familias.length ? [{ nombre: "familia", etiqueta: "Familia", opciones: familias.map((x) => ({ valor: x, texto: x })) }] : []),
+          { nombre: "aviso", etiqueta: "Avisos", opciones: [{ valor: "si", texto: "Con aviso (faltan datos)" }] },
           ...(proveedores.length ? [{ nombre: "proveedor", etiqueta: "Proveedor", opciones: proveedores.map((x) => ({ valor: x, texto: x })) }] : []),
         ]}
       />
@@ -84,8 +91,9 @@ export default async function PaginaArticulos({ searchParams }: { searchParams: 
                 </TableCell>
                 <TableCell>
                   <Link href={`/admin/articulos/${a.id}`} className="font-medium hover:underline">{a.nombre}</Link>
+                  {a.extra.aviso && <AlertTriangle className="ml-1.5 inline size-3.5 text-aviso" aria-label={a.extra.aviso} />}
                   <span className="block text-xs text-muted-foreground">
-                    {[a.marca, a.gramaje ? `${a.gramaje} ${a.unidad}` : null, a.codigo, a.ean].filter(Boolean).join(" · ") || "—"}
+                    {[a.extra.familia, a.marca, a.gramaje ? `${a.gramaje} ${a.unidad}` : null, a.codigo, a.ean].filter(Boolean).join(" · ") || "—"}
                   </span>
                 </TableCell>
                 <TableCell className="hidden text-sm md:table-cell">{a.proveedor ?? "—"}</TableCell>
