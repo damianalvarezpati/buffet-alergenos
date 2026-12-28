@@ -42,3 +42,5 @@
 ## Cómo trabajar
 - Local: `npm --prefix plataforma run dev -- -p 3080` · pruebas: `npm --prefix plataforma test` (16, incluidas las de permisos).
 - Publicar: `cd plataforma && npx vercel deploy --prod`.
+
+- **Norma de Damián (28-12):** el proyecto es una base maestra de productos (foto de archivo, nutrición, alérgenos, de la fuente del fabricante) que se asigna a los hoteles. El hotel cambia lo que se muestra (nombre, subtítulo, foto de presentación) sin tocar el producto original. Falta en el programa: `menu_items` ya guarda nombre y subtítulo del hotel, pero no foto propia; hoy la foto solo vive en `articulos.foto_url` (la maestra). Pendiente de su sí: añadir la foto de presentación por hotel.
