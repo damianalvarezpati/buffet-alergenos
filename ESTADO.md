@@ -25,6 +25,8 @@
 | Dar acceso a personas | sí | con «Puede invitar», hasta el tope | no | no |
 | Menús, cartas y QR del hotel | sí | no | no | no |
 
+- **Tarjeta QR (28-12, pedido de Damián):** más comercial pero sobria. Logo pequeño arriba (una sola vez, sin nombre abajo), titular que invita, QR, fila de iconos de alérgenos de colores + hoja de vegano, «Escanea y elige». Tres titulares a elegir en la pantalla QR; por defecto «¿Qué lleva tu desayuno?».
+
 ## Accesos
 - Administrador: damianalvarezpati@gmail.com (contraseña en el Llavero, «Alérgenos · administrador»). Hotel: «D Alvarez», perfil Responsable.
 - Correo de la web: Gmail berlinmitterest@gmail.com (SMTP_* en Vercel). Credenciales en `plataforma/.env.local` (fuera de git).
