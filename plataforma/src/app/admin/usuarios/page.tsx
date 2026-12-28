@@ -11,9 +11,9 @@ export default async function PaginaUsuarios() {
   const lista = await db.select({ id: hoteles.id, nombre: hoteles.nombre }).from(hoteles).orderBy(hoteles.nombre);
   return (
     <>
-      <Cabecera titulo="Usuarios" subtitulo="Quién puede entrar al panel. Cada hotel solo ve y toca lo suyo." />
+      <Cabecera titulo="Usuarios" subtitulo="Quién entra y qué puede hacer. Los hoteles no dan acceso a nadie salvo que tú se lo permitas." />
       <GestionUsuarios yo={yo.id} hoteles={lista} usuarios={filas.map(({ u, hotel }) => ({
-        id: u.id, nombre: u.nombre, email: u.email, rol: u.rol, hotel, puedeVerificar: u.puedeVerificar, activo: u.activo,
+        id: u.id, nombre: u.nombre, email: u.email, rol: u.rol, hotel, perfil: u.perfil, puedeInvitar: u.puedeInvitar, puedeVerificar: u.puedeVerificar, activo: u.activo,
         ultimoAcceso: u.ultimoAcceso ? fechaHora(u.ultimoAcceso) : null,
       }))} />
     </>

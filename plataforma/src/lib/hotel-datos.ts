@@ -28,3 +28,12 @@ export async function direccionLibre(slug: string, excepto: { hotelId?: number; 
   return !h && !c;
 }
 
+
+/** Línea del menú de propios del hotel para un producto (si ya está en su carta). */
+export async function lineaPropia(hotelId: number, tipo: "articulo" | "plato", id: number) {
+  const menuId = await menuExtras(hotelId);
+  const r = (await db.execute(sql`select id, categoria_id, racion_texto, racion_cantidad, racion_unidad from menu_items
+    where menu_id = ${menuId} and ${tipo === "articulo" ? sql`articulo_id` : sql`plato_id`} = ${id} limit 1`)).rows[0] as
+    { id: number; categoria_id: number | null; racion_texto: string | null; racion_cantidad: string | null; racion_unidad: "g" | "ml" | "ud" | null } | undefined;
+  return r ? { mostrar: true, categoriaId: r.categoria_id, racionTexto: r.racion_texto ?? "", racionCantidad: r.racion_cantidad === null ? null : Number(r.racion_cantidad), racionUnidad: r.racion_unidad } : null;
+}

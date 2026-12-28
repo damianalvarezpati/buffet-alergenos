@@ -19,13 +19,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { ponerEnCarta, type EnCarta } from "@/app/acciones/carta-hotel";
+import { SelectorRacion } from "./formulario-producto";
 
 interface Linea { articulo: ArticuloEnPlato; cantidad: number; unidad: Unidad }
 
-export function FormularioPlato({ id, inicial, lineasIniciales, categorias, volver, hotelId = null, usos }: {
+export function FormularioPlato({ id, inicial, lineasIniciales, categorias, volver, hotelId = null, usos, rutaFicha, carta: carta0 }: {
   id: number | null; inicial: Omit<DatosPlato, "ingredientes">; lineasIniciales: Linea[]; categorias: Categoria[];
   volver: string; hotelId?: number | null; usos?: React.ReactNode;
+  /** Dónde abrir el plato recién creado (por defecto, dentro de «volver»). */
+  rutaFicha?: string;
+  /** Si es un plato propio de un hotel: si sale en su carta y con qué ración. */
+  carta?: EnCarta;
 }) {
+  const [carta, setCarta] = useState<EnCarta | undefined>(carta0);
   const router = useRouter();
   const [d, setD] = useState(inicial);
   const [lineas, setLineas] = useState<Linea[]>(lineasIniciales);
@@ -34,7 +41,7 @@ export function FormularioPlato({ id, inicial, lineasIniciales, categorias, volv
   const excluir = useMemo(() => new Set(lineas.map((l) => `articulo-${l.articulo.id}`)), [lineas]);
 
   async function anadir(articuloId: number) {
-    const [a] = await articulosParaPlato([articuloId]);
+    const [a] = await articulosParaPlato([articuloId], hotelId);
     if (!a) return;
     // Unidad por defecto: si los valores van por unidad, en unidades; si no, en gramos/ml
     const unidad: Unidad = a.nutricionPor === "ud" ? "ud" : a.nutricionPor === "ml100" ? "ml" : "g";
@@ -45,13 +52,18 @@ export function FormularioPlato({ id, inicial, lineasIniciales, categorias, volv
     empezar(async () => {
       const r = await guardarPlato(id, { ...d, ingredientes: lineas.map((l) => ({ articuloId: l.articulo.id, cantidad: l.cantidad, unidad: l.unidad })) }, hotelId);
       if (!r.ok) { toast.error(r.error); return; }
-      toast.success("Plato guardado");
-      if (id === null) router.replace(`${volver}/${r.id}`); else router.refresh();
+      if (carta && hotelId !== null) {
+        const c = await ponerEnCarta(hotelId, "plato", r.id, { ...carta, categoriaId: d.categoriaId });
+        if (!c.ok) toast.error(c.error);
+      }
+      toast.success(carta?.mostrar ? "Plato guardado y en tu carta" : "Plato guardado");
+      if (id === null) router.replace(`${rutaFicha ?? volver}/${r.id}`); else router.refresh();
     });
   }
   function borrar() {
     if (!id || !confirm(`¿Borrar el plato «${d.nombre}»?`)) return;
     empezar(async () => {
+      if (carta && hotelId !== null) await ponerEnCarta(hotelId, "plato", id, { ...carta, mostrar: false });
       const r = await borrarPlato(id);
       if (!r.ok) { toast.error(r.error!); return; }
       router.replace(volver);
@@ -92,6 +104,15 @@ export function FormularioPlato({ id, inicial, lineasIniciales, categorias, volv
         </Tarjeta>
 
         <div className="space-y-5">
+          {carta && (
+            <Tarjeta titulo="En tu carta">
+              <label className="flex items-center justify-between gap-3">
+                <span><span className="block text-sm font-medium">Mostrar en mi carta</span><span className="text-sm text-muted-foreground">Lo verán tus clientes al escanear el QR.</span></span>
+                <Switch checked={carta.mostrar} onCheckedChange={(v) => setCarta({ ...carta, mostrar: v })} />
+              </label>
+              {carta.mostrar && <div className="mt-4 border-t pt-4"><Label className="mb-1.5 block">Ración que se sirve</Label><SelectorRacion valor={carta} onChange={(v) => setCarta({ ...carta, ...v })} /></div>}
+            </Tarjeta>
+          )}
           <Tarjeta titulo="Resultado por ración">
             <SelectorAlergenos valor={calc.alergenos} soloLectura />
             <div className="mt-4 grid grid-cols-4 gap-2 text-center">

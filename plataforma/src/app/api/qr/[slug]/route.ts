@@ -12,7 +12,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const nombreArchivo = `qr-${hotel.slugCarta}.${formato}`;
   const opciones = { errorCorrectionLevel: "M" as const, margin: 2, color: { dark: "#1F2022", light: "#FFFFFF" } };
   if (formato === "svg") {
-    const svg = await QRCode.toString(destino, { ...opciones, type: "svg" });
+    const svg = await QRCode.toString(destino, { ...opciones, type: "svg", width: 1024 });
     return new Response(svg, { headers: { "Content-Type": "image/svg+xml", "Content-Disposition": `inline; filename="${nombreArchivo}"` } });
   }
   const png = await QRCode.toBuffer(destino, { ...opciones, width: 1200 });

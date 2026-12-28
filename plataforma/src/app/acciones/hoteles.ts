@@ -11,7 +11,7 @@ import { db, articulos, cartas, hotelMenus, hotelOcultos, hoteles, menus, permis
 import { hotelQueVeElAdmin, usuarioActual, verComoHotel, type Usuario } from "@/lib/sesion";
 import { apuntar } from "@/lib/historial";
 import { aSlug } from "@/lib/formato";
-import { cabeOtraPersona, puede, PERFILES, type Perfil } from "@/lib/roles";
+import { cabeOtraPersona, perfilesQuePuedeDar, puede, PERFILES, type Perfil } from "@/lib/roles";
 import { direccionLibre, personasActivas } from "@/lib/hotel-datos";
 
 type R<T = object> = ({ ok: true } & T) | { ok: false; error: string };
@@ -236,6 +236,8 @@ export async function crearUsuario(datos: { email: string; nombre: string; rol: 
   if (ya) return { ok: false, error: "Ya hay un usuario con ese correo." };
   const clave = nuevaClave();
   const perfil = datos.rol === "admin" ? "responsable" : perfilValido(datos.perfil);
+  // Quien invita no puede dar un perfil por encima del suyo
+  if (!esAdmin && !perfilesQuePuedeDar(u).includes(perfil)) return { ok: false, error: "No puedes dar un perfil con más permisos que el tuyo." };
   const [n] = await db.insert(usuarios).values({
     email, nombre: datos.nombre.trim(), hash: await bcrypt.hash(clave, 10), rol: datos.rol,
     hotelId: datos.rol === "hotel" ? datos.hotelId : null, perfil,
@@ -269,6 +271,7 @@ export async function cambiarUsuario(usuarioId: number, cambios: { activo?: bool
   if (cambios.perfil !== undefined && obj.rol === "hotel") {
     if (obj.id === u.id && u.rol !== "admin") return { ok: false, error: "No puedes cambiar tu propio perfil." };
     c.perfil = perfilValido(cambios.perfil);
+    if (u.rol !== "admin" && !perfilesQuePuedeDar(u).includes(c.perfil)) return { ok: false, error: "No puedes dar un perfil con más permisos que el tuyo." };
   }
   if (u.rol === "admin") {
     if (cambios.puedeInvitar !== undefined && obj.rol === "hotel") c.puedeInvitar = cambios.puedeInvitar;

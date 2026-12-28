@@ -1,7 +1,7 @@
 // Pruebas de las reglas de quién puede qué (src/lib/roles.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cabeOtraPersona, puede, puedeEditarElemento, type Perfil } from "../src/lib/roles";
+import { cabeOtraPersona, perfilesQuePuedeDar, puede, puedeEditarElemento, type Perfil } from "../src/lib/roles";
 
 const hotel = (perfil: Perfil, puedeInvitar = false) => ({ rol: "hotel" as const, perfil, puedeInvitar, hotelId: 1 });
 const admin = { rol: "admin" as const, perfil: "responsable" as const, puedeInvitar: false, hotelId: null, puedeVerificarAdmin: true };
@@ -54,4 +54,11 @@ test("tope de personas", () => {
   assert.equal(cabeOtraPersona(2, 3), true);
   assert.equal(cabeOtraPersona(3, 3), false);
   assert.equal(cabeOtraPersona(0, 0), false);
+});
+
+test("quien invita no da más permisos de los que tiene", () => {
+  assert.deepEqual(perfilesQuePuedeDar(hotel("responsable", true)), ["responsable", "cocina", "consulta"]);
+  assert.deepEqual(perfilesQuePuedeDar(hotel("cocina", true)), ["cocina", "consulta"]);
+  assert.deepEqual(perfilesQuePuedeDar(hotel("responsable", false)), []);
+  assert.deepEqual(perfilesQuePuedeDar(admin), ["responsable", "cocina", "consulta"]);
 });

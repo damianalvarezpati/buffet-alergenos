@@ -37,7 +37,7 @@ export function CirculosAlergenos({ alergenos, tam = 20, vacio = "—" }: { aler
 }
 
 /** Selector de los 14 alérgenos: cada toque pasa de «no» → «contiene» → «trazas» → «no». */
-export function SelectorAlergenos({ valor, onChange, soloLectura }: { valor: MapaAlergenos; onChange?: (v: MapaAlergenos) => void; soloLectura?: boolean }) {
+export function SelectorAlergenos({ valor, onChange, soloLectura, sinAyuda }: { valor: MapaAlergenos; onChange?: (v: MapaAlergenos) => void; soloLectura?: boolean; sinAyuda?: boolean }) {
   function tocar(a: Alergeno) {
     if (soloLectura || !onChange) return;
     const sig = !valor[a] ? "X" : valor[a] === "X" ? "T" : undefined;
@@ -55,22 +55,25 @@ export function SelectorAlergenos({ valor, onChange, soloLectura }: { valor: Map
               type="button" key={a} onClick={() => tocar(a)} disabled={soloLectura}
               aria-pressed={!!n}
               className={cn(
-                "flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors",
+                "flex min-h-11 items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors",
                 n === "X" && "border-transparent bg-oscuro/[0.06] font-medium",
                 n === "T" && "border-dashed",
                 !soloLectura && "hover:bg-accent",
               )}
             >
               <IconoAlergeno a={a} nivel={n} tam={26} />
-              <span className="min-w-0 flex-1 truncate">{NOMBRE_ALERGENO[a]}</span>
-              <span className={cn("text-[11px] font-semibold uppercase tracking-wide", n === "X" ? "text-negativo" : n === "T" ? "text-aviso" : "text-muted-foreground/60")}>
-                {n === "X" ? "Contiene" : n === "T" ? "Trazas" : "No"}
+              {/* Nombre arriba y estado debajo: así el nombre cabe entero en el móvil */}
+              <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                <span className="break-words">{NOMBRE_ALERGENO[a]}</span>
+                <span className={cn("mt-0.5 text-[11px] font-semibold uppercase tracking-wide", n === "X" ? "text-negativo" : n === "T" ? "text-aviso" : "text-muted-foreground/60")}>
+                  {n === "X" ? "Contiene" : n === "T" ? "Trazas" : "No"}
+                </span>
               </span>
             </button>
           );
         })}
       </div>
-      {!soloLectura && <p className="mt-2 text-xs text-muted-foreground">Toca un alérgeno para cambiarlo: No → Contiene → Trazas → No.</p>}
+      {!soloLectura && !sinAyuda && <p className="mt-2 text-xs text-muted-foreground">Toca un alérgeno para cambiarlo: No → Contiene → Trazas → No.</p>}
     </div>
   );
 }

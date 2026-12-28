@@ -143,7 +143,7 @@ export function EditorMenu({ menuId, nombre: n0, descripcion: d0, lineas: l0, ca
                           <option value="">—</option><option value="g">g</option><option value="ml">ml</option><option value="ud">{l.platoId ? "raciones" : "ud"}</option>
                         </select></div>
                     </div>
-                    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!l.activo} onChange={(e) => cambiar(l.clave, { activo: !e.target.checked })} /> Ocultar de momento en todos los hoteles (sin quitarlo del menú)</label>
+                    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!l.activo} onChange={(e) => cambiar(l.clave, { activo: !e.target.checked })} /> {hotelId ? "Ocultar de momento (sin quitarlo del menú)" : "Ocultar de momento en todos los hoteles (sin quitarlo del menú)"}</label>
                     <EditorIdiomas nombres={l.nombres} descripciones={l.descripciones} nombrePlaceholder={l.base.nombres as Textos}
                       onChange={(n, d) => cambiar(l.clave, { nombres: n as Record<string, string>, descripciones: d as Record<string, string> })} />
                   </div>

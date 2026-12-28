@@ -18,10 +18,12 @@ import { NOMBRE_BASE, NOMBRE_NUTRIENTE, NUTRIENTES, type BaseNutricion, type Nut
 
 export interface Categoria { id: number; nombre: string; icono: string }
 
-export function FormularioArticulo({ id, inicial, categorias, puedeVerificar, verificadoPor, volver, hotelId = null, usos }: {
+export function FormularioArticulo({ id, inicial, categorias, puedeVerificar, verificadoPor, volver, hotelId = null, usos, sinBorrar = false }: {
   id: number | null; inicial: DatosArticulo; categorias: Categoria[]; puedeVerificar: boolean;
   verificadoPor?: string | null; volver: string; hotelId?: number | null;
   usos?: React.ReactNode;
+  /** Un hotel con permiso de edición de algo de la central no lo puede borrar. */
+  sinBorrar?: boolean;
 }) {
   const router = useRouter();
   const [d, setD] = useState<DatosArticulo>(inicial);
@@ -167,7 +169,7 @@ export function FormularioArticulo({ id, inicial, categorias, puedeVerificar, ve
       <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-card/95 px-4 py-3 backdrop-blur lg:left-56">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            {id !== null && <Button type="button" variant="ghost" onClick={borrar} disabled={guardando} className="text-negativo"><Trash2 className="size-4" /> Borrar</Button>}
+            {id !== null && !sinBorrar && <Button type="button" variant="ghost" onClick={borrar} disabled={guardando} className="text-negativo"><Trash2 className="size-4" /> Borrar</Button>}
           </div>
           <div className="flex items-center gap-3">
             {tocado && <span className="hidden text-sm text-muted-foreground sm:inline">Cambios sin guardar</span>}

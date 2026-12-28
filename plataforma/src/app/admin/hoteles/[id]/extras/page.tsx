@@ -1,4 +1,4 @@
-// Extras propios de un hotel, editados por el administrador.
+// Menú de productos propios de un hotel, editado por el administrador.
 import { redirect } from "next/navigation";
 import { menuExtras } from "@/lib/hotel-datos";
 

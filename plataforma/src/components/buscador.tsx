@@ -2,6 +2,8 @@
 // Buscador del catálogo: escribe y elige un artículo o plato.
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Search } from "lucide-react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { buscarCatalogo, type ResultadoBusqueda } from "@/app/acciones/comunes";
 import { Input } from "@/components/ui/input";
 import { CirculosAlergenos } from "./alergenos";
@@ -10,6 +12,9 @@ export function BuscadorCatalogo({ tipos = ["articulo", "plato"], hotelId, onEle
   tipos?: ("articulo" | "plato")[]; hotelId?: number | null; onElegir: (r: ResultadoBusqueda) => void;
   placeholder?: string; excluir?: Set<string>;
 }) {
+  const ruta = usePathname();
+  // En el panel del hotel se ofrece crear lo que no encuentra
+  const enHotel = ruta.startsWith("/hotel");
   const [q, setQ] = useState("");
   const [res, setRes] = useState<ResultadoBusqueda[]>([]);
   const [abierto, setAbierto] = useState(false);
@@ -43,7 +48,9 @@ export function BuscadorCatalogo({ tipos = ["articulo", "plato"], hotelId, onEle
       {abierto && (
         <div className="absolute z-30 mt-1 max-h-80 w-full overflow-auto rounded-lg border bg-popover p-1 shadow-lg">
           {buscando && !res.length && <p className="p-3 text-sm text-muted-foreground">Buscando…</p>}
-          {!buscando && !res.length && <p className="p-3 text-sm text-muted-foreground">Sin resultados.</p>}
+          {!buscando && !res.length && <p className="p-3 text-sm text-muted-foreground">
+            No está en tu catálogo.{enHotel ? <> Créalo antes en <Link href="/hotel/articulos/nuevo" className="font-medium text-foreground underline underline-offset-2">Nuevo producto</Link>.</> : null}
+          </p>}
           {res.map((r) => {
             const ya = excluir?.has(`${r.tipo}-${r.id}`);
             return (

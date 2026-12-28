@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChefHat, FileUp, Hotel, LayoutDashboard, ListTree, LogOut, Package, Tags, Users, History } from "lucide-react";
+import { BookOpen, ChefHat, FileUp, Hotel, LayoutDashboard, LogOut, Package, QrCode, Tags, Users, History } from "lucide-react";
 import { salir } from "@/app/acciones/sesion";
 import { cn } from "@/lib/utils";
 
@@ -17,15 +17,19 @@ const ENLACES_ADMIN = [
   { href: "/admin/historial", texto: "Historial", icono: History },
 ];
 
-// Panel de un hotel: su carta, sus extras y sus productos propios
-const ENLACES_HOTEL = [
-  { href: "/hotel", texto: "Mi carta", icono: LayoutDashboard, exacto: true },
-  { href: "/hotel/extras", texto: "Extras propios", icono: ListTree },
-];
+// Panel de un hotel: su carta, sus productos propios, su QR y (si se le permite) su gente
+function enlacesHotel(p: { crear: boolean; invitar: boolean }) {
+  return [
+    { href: "/hotel", texto: "Mi carta", icono: LayoutDashboard, exacto: true },
+    ...(p.crear ? [{ href: "/hotel/productos", texto: "Mis productos", icono: ChefHat }] : []),
+    { href: "/hotel/qr", texto: "QR", icono: QrCode },
+    ...(p.invitar ? [{ href: "/hotel/personas", texto: "Personas", icono: Users }] : []),
+  ];
+}
 
-export function NavegacionAdmin({ nombre, hotel }: { nombre: string; hotel?: string }) {
+export function NavegacionAdmin({ nombre, hotel, permisos }: { nombre: string; hotel?: string; permisos?: { crear: boolean; invitar: boolean } }) {
   const ruta = usePathname();
-  const ENLACES = hotel ? ENLACES_HOTEL : ENLACES_ADMIN;
+  const ENLACES = hotel ? enlacesHotel(permisos ?? { crear: false, invitar: false }) : ENLACES_ADMIN;
   const inicio = hotel ? "/hotel" : "/admin";
   const activo = (h: string, exacto?: boolean) => (exacto ? ruta === h : ruta.startsWith(h));
   return (
@@ -51,12 +55,12 @@ export function NavegacionAdmin({ nombre, hotel }: { nombre: string; hotel?: str
       {/* Móvil: barra superior con menú desplazable */}
       <header className="sticky top-0 z-20 border-b bg-card lg:hidden">
         <div className="flex items-center justify-between px-4 py-2.5">
-          <span className="text-[12px] font-light tracking-[0.3em]">CATALONIA <span className="font-semibold tracking-[0.12em] text-muted-foreground">· ALÉRGENOS</span></span>
+          <span className="min-w-0 truncate text-[12px] font-light tracking-[0.3em]">CATALONIA <span className="font-semibold tracking-[0.12em] text-muted-foreground">· {hotel ? hotel.replace(/^Catalonia\s+/i, "").toUpperCase() : "ALÉRGENOS"}</span></span>
           <form action={salir}><button className="text-xs text-muted-foreground" aria-label="Salir"><LogOut className="size-4" /></button></form>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-2">
           {ENLACES.map(({ href, texto, exacto }) => (
-            <Link key={href} href={href} className={cn("shrink-0 rounded-full px-3 py-1 text-[13px]", activo(href, exacto) ? "bg-azul-noche text-white" : "bg-muted")}>{texto}</Link>
+            <Link key={href} href={href} className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-[13px]", activo(href, exacto) ? "bg-azul-noche text-white" : "bg-muted")}>{texto}</Link>
           ))}
         </nav>
       </header>

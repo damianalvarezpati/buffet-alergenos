@@ -69,6 +69,16 @@ export function cabeOtraPersona(activas: number, tope: number): boolean {
   return activas < tope;
 }
 
+/** Orden de los perfiles: nadie da a otro más de lo que tiene él. */
+const RANGO: Record<Perfil, number> = { consulta: 0, cocina: 1, responsable: 2 };
+
+/** Perfiles que esta persona puede dar al invitar o al cambiar a alguien de su hotel. */
+export function perfilesQuePuedeDar(q: QuienEs): Perfil[] {
+  if (q.rol === "admin") return [...PERFILES];
+  if (!puede(q, "invitar")) return [];
+  return PERFILES.filter((p) => RANGO[p] <= RANGO[q.perfil]);
+}
+
 /** Tabla para enseñar (pantalla de usuarios y ESTADO.md). */
 export const TABLA_PERMISOS: { que: string; admin: boolean; responsable: boolean; cocina: boolean; consulta: boolean }[] = [
   { que: "Ver la carta y las fichas", admin: true, responsable: true, cocina: true, consulta: true },
