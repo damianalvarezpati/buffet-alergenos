@@ -1,34 +1,40 @@
-# Estado · Alérgenos (actualizado 2026-12-18)
+# Estado · Alérgenos (actualizado 2026-12-28)
 
 ## Qué hay
-- **Web antigua** (raíz del repo, rama `main`): carta de Berlín en GitHub Pages leyendo `productos.xlsx`. Sigue igual, sin tocar.
-- **Plataforma nueva** (`plataforma/`, rama `plataforma`): https://alergenos.vercel.app
-  - Next.js 16 + Neon Postgres (Frankfurt) + Vercel Blob (fotos). Proyecto Vercel «alergenos».
-  - Panel de administración en `/admin`: ingredientes, platos (alérgenos y valores calculados), menús, hoteles (carta + QR), importar Excel/fotos, categorías, usuarios e historial.
-  - Panel de cada hotel en `/hotel`: su carta, ocultar productos compartidos, extras propios, sus usuarios.
-  - Carta pública de cada hotel: `/h/<hotel>` (la misma carta de siempre, datos desde la base). QR en `/api/qr/<hotel>`.
-- Datos cargados: Catalonia Berlin Mitte, 150 productos y 82 fotos (código `BER-…`), comprobado igual que el Excel.
-- **Transgourmet** (18-12): 677 artículos de comida del Excel LMIV de la cuenta V8008691 (código `TG-<nº artículo>`), con alérgenos, trazas, ingredientes, valores por 100 g/ml y 637 fotos. 26 familias en `extra.familia` (filtro «Familia» en Ingredientes). 4 con aviso «faltan datos de alérgenos» (filtro «Avisos»). 40 fotos no se pudieron bajar (el servidor de Transgourmet corta esos archivos). Sin enlazar aún con los productos `BER-`.
+- **Web antigua** (rama `main`, GitHub Pages, lee `productos.xlsx`): sin tocar.
+- **Plataforma** (`plataforma/`, rama `plataforma`): https://alergenos.vercel.app · Next.js 16 + Neon (Frankfurt) + Vercel Blob. Proyecto Vercel «alergenos».
+  - `/admin` (central): ingredientes, platos, menús, hoteles (ficha con pestañas: Carta · Creado por el hotel · QR y cartas · Menús · Personas · Datos), importar, usuarios con perfiles, historial.
+  - `/hotel`: Mi carta (ocultar/mostrar con Deshacer) · Mis productos (producto, plato o menú propio, formulario por bloques) · QR (tarjeta para imprimir: PDF A6, 4 en A4, PNG) · Personas (solo si la central le deja invitar).
+  - Carta pública `/h/<dirección>`; un hotel puede tener **varias cartas**, cada una con su dirección, su QR y sus menús.
+- Datos: Berlin Mitte 150 productos (`BER-…`); Transgourmet 677 artículos (`TG-…`, 18-12), aún sin enlazar con los `BER-`.
+
+## Permisos (decidido 2026-12-27/28, encargo de Damián)
+- **La central manda**: ve todo y decide qué recibe cada hotel. Un hotel solo ve lo suyo + lo que la central le pone en sus menús; nunca nada de otro hotel.
+- Lo de la central **no se toca** desde el hotel: solo se oculta. La central puede dar permiso de edición por elemento («Hoteles que pueden editarlo»).
+- La central puede **ver el panel como el hotel** y **pasar a la central** lo que creó un hotel (el hotel conserva permiso para editarlo).
+- Nadie da acceso salvo la central; ella puede marcar a alguien «Puede invitar», con **tope por hotel** (3 por defecto). Nadie da un perfil por encima del suyo.
+
+| Acción | Central | Responsable | Cocina | Consulta |
+|---|---|---|---|---|
+| Ver carta y fichas | sí | sí | sí | sí |
+| Ocultar o mostrar | sí | sí | sí | no |
+| Crear y editar lo propio | sí | sí | no | no |
+| Verificar lo propio | sí | sí | no | no |
+| Logo y textos de portada | sí | sí | no | no |
+| Editar algo de la central | sí | con permiso por elemento | no | no |
+| Dar acceso a personas | sí | con «Puede invitar», hasta el tope | no | no |
+| Menús, cartas y QR del hotel | sí | no | no | no |
 
 ## Accesos
-- Administrador: damianalvarezpati@gmail.com · contraseña en el Llavero, «Alérgenos · administrador».
-- Correo de la web (recuperar contraseña): sale por Gmail desde berlinmitterest@gmail.com; datos SMTP_* en Vercel (27-12). Gmail lo metió en spam la primera vez.
-- Credenciales técnicas en `plataforma/.env.local` (no está en git); las mismas en Vercel.
-
-## Reglas
-- Lo importado o actualizado por Excel entra **sin verificar**. Solo quien tenga «Puede verificar» marca verificado.
-- Cambiar alérgenos o valores de un ingrediente le quita la verificación.
-- Cambiar la dirección de un hotel rompe sus QR ya impresos (la web avisa).
+- Administrador: damianalvarezpati@gmail.com (contraseña en el Llavero, «Alérgenos · administrador»). Hotel: «D Alvarez», perfil Responsable.
+- Correo de la web: Gmail berlinmitterest@gmail.com (SMTP_* en Vercel). Credenciales en `plataforma/.env.local` (fuera de git).
+- Copia de la base antes de añadir permisos y cartas (migración 0001, solo añade): `~/Developer/copias-seguridad/alergenos/neon-2026-12-27.json`.
 
 ## Falta / siguiente paso
-0. **Enlazar** los productos de Berlín (`BER-`) con su artículo de Transgourmet y que cocina verifique.
-1. **Traducción automática** en producción: necesita `ANTHROPIC_API_KEY` en Vercel (pendiente de que Damian diga si se usa su clave). Sin ella, el botón «Traducir» da aviso y se escribe a mano.
-2. Dar de alta los demás hoteles y sus menús (importar el Excel de cada uno o asignar menús existentes).
-3. Pasar Berlín de GitHub Pages a la nueva carta: cambiar el QR a https://alergenos.vercel.app/h/berlin-mitte.
-4. Dominio propio (opcional) y fusionar la rama `plataforma` en `main` cuando se dé por buena.
+1. Enlazar los `BER-` con su artículo de Transgourmet y que cocina verifique.
+2. Traducción automática: falta `ANTHROPIC_API_KEY` en Vercel (decide Damián).
+3. Dar de alta los demás hoteles; pasar Berlín de GitHub Pages a la nueva carta (QR nuevo).
 
 ## Cómo trabajar
-- Local: `npm --prefix plataforma run dev -- -p 3080` · pruebas: `npm --prefix plataforma test`.
+- Local: `npm --prefix plataforma run dev -- -p 3080` · pruebas: `npm --prefix plataforma test` (16, incluidas las de permisos).
 - Publicar: `cd plataforma && npx vercel deploy --prod`.
-- Recarga del Excel de Berlín: `npm --prefix plataforma run cargar:berlin`.
-- Recarga de Transgourmet (nuevo Excel LMIV): `npm --prefix plataforma run cargar:transgourmet -- <archivo.XLS>`. Actualiza sin duplicar y no toca lo verificado.
