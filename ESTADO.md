@@ -26,6 +26,8 @@
 | Menús, cartas y QR del hotel | sí | no | no | no |
 
 - **Tarjeta QR (28-12, pedido de Damián):** más comercial pero sobria. Logo pequeño arriba (una sola vez, sin nombre abajo), titular que invita, QR, fila de iconos de alérgenos de colores + hoja de vegano, «Escanea y elige». Tres titulares a elegir en la pantalla QR; por defecto «¿Qué lleva tu desayuno?».
+- **Fotos (28-12, pedido de Damián):** envasados con foto de Transgourmet recortada sobre blanco (mismo modelo IS-Net que F&B Tools) solo si es el MISMO producto: siropes arce/fresa/caramelo, Nutella, kétchup, mayonesa, soja, Tabasco, Nesquik, Froot Loops. Se quedan las fotos de Damián en chocolate, agave, crema de cacahuete, chile dulce y avena (Transgourmet tiene otra marca). No se tocan galletas, croissants, mermeladas, tomate, embutidos ni ensaladas. Cafés: fotos de archivo de Unsplash (licencia libre comercial). Tés: los 15 son la línea **Teavelope** de Ronnefeldt (bolsita con etiqueta de color, foto de su web); Morgentau es Joy of Tea (foto de la caja). Dirección anterior de cada foto en `claudedocs/fotos-antes-2026-12-28.json` para deshacer.
+- **Pendiente de Damián:** otras restricciones fuera de los 14 de la UE (cafeína primero). Ver propuesta en la conversación del 28-12.
 
 ## Accesos
 - Administrador: damianalvarezpati@gmail.com (contraseña en el Llavero, «Alérgenos · administrador»). Hotel: «D Alvarez», perfil Responsable.
