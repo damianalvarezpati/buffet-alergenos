@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChefHat, FileUp, Hotel, LayoutDashboard, LogOut, Package, QrCode, Tags, Users, History } from "lucide-react";
+import { BookOpen, ChefHat, FileUp, Hotel, LayoutDashboard, ListChecks, LogOut, Package, QrCode, Tags, Users, History } from "lucide-react";
 import { salir } from "@/app/acciones/sesion";
 import { cn } from "@/lib/utils";
 
 const ENLACES_ADMIN = [
   { href: "/admin", texto: "Resumen", icono: LayoutDashboard, exacto: true },
+  { href: "/admin/validar", texto: "Validar", icono: ListChecks },
   { href: "/admin/articulos", texto: "Ingredientes", icono: Package },
   { href: "/admin/platos", texto: "Platos", icono: ChefHat },
   { href: "/admin/menus", texto: "Menús", icono: BookOpen },

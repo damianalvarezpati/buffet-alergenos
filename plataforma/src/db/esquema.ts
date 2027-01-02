@@ -12,6 +12,7 @@ import {
   boolean, index, integer, jsonb, numeric, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 import type { BaseNutricion, MapaAlergenos, Nutricion, Textos, Unidad } from "@/lib/constantes";
+import type { ProductoPorValidar } from "@/lib/validar";
 
 const marcas = {
   creado: timestamp("creado", { withTimezone: true }).defaultNow().notNull(),
@@ -197,3 +198,17 @@ export const cartas = pgTable("cartas", {
   activo: boolean("activo").notNull().default(true),
   ...marcas,
 });
+
+/** Productos importados, a la espera de que el administrador diga si valen. Los trae y los recoge un proceso aparte. */
+export const validaciones = pgTable("validaciones", {
+  /** El mismo número que tiene el producto en la base de origen. */
+  id: integer("id").primaryKey(),
+  datos: jsonb("datos").$type<ProductoPorValidar>().notNull(),
+  respuesta: text("respuesta").$type<"vale" | "no" | "duda">(),
+  motivos: jsonb("motivos").$type<string[]>().notNull().default([]),
+  por: text("por"),
+  cuando: timestamp("cuando", { withTimezone: true }),
+  /** Ya ha pasado a la base de origen: no se puede deshacer. */
+  recogida: boolean("recogida").notNull().default(false),
+  creado: timestamp("creado", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [index("validaciones_respuesta").on(t.respuesta, t.recogida)]);

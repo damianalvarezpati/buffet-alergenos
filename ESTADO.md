@@ -1,10 +1,11 @@
-# Estado · Alérgenos (actualizado 2026-12-28)
+# Estado · Alérgenos (actualizado 2027-01-02)
 
 ## Qué hay
 - **Web antigua** (rama `main`, GitHub Pages, lee `productos.xlsx`): sin tocar.
 - **Plataforma** (`plataforma/`, rama `plataforma`): https://alergenos.vercel.app · Next.js 16 + Neon (Frankfurt) + Vercel Blob. Proyecto Vercel «alergenos».
   - `/admin` (central): ingredientes, platos, menús, hoteles (ficha con pestañas: Carta · Creado por el hotel · QR y cartas · Menús · Personas · Datos), importar, usuarios con perfiles, historial.
   - `/hotel`: Mi carta (ocultar/mostrar con Deshacer) · Mis productos (producto, plato o menú propio, formulario por bloques) · QR (tarjeta para imprimir: PDF A6, 4 en A4, PNG) · Personas (solo si la central le deja invitar).
+  - `/admin/validar` (2-1, pedido de Damián): productos importados uno a uno, deslizando. Importan nombre, fabricante, alérgenos, valores nutricionales y foto (el formato solo se enseña). «No vale» dice qué dato falta o está mal, o descarta el producto entero. Tabla `validaciones`.
   - Carta pública `/h/<dirección>`; un hotel puede tener **varias cartas**, cada una con su dirección, su QR y sus menús.
 - Datos: Berlin Mitte 150 productos (`BER-…`); Transgourmet 677 artículos (`TG-…`, 18-12), aún sin enlazar con los `BER-`.
 

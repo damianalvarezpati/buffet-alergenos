@@ -15,6 +15,13 @@
       "when": 1798397503787,
       "tag": "0001_permisos-y-cartas",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798876862866,
+      "tag": "0002_validar",
+      "breakpoints": true
     }
   ]
 }
